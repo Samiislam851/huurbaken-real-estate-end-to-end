@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AuthShell from "@/components/auth/AuthShell";
 import LoginForm from "@/components/auth/LoginForm";
 import { localizePath } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/server/i18n";
 import { afterLoginPath } from "@/lib/auth/access";
 import { registerHref } from "@/lib/site";
 

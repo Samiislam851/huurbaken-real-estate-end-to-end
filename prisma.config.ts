@@ -7,7 +7,7 @@ loadEnvConfig(process.cwd());
 
 // Prisma CLI config (migrate, db push, studio, generate).
 // Migrations should use Neon's direct (non-pooled) connection; the app runtime
-// uses the pooled DATABASE_URL (see src/lib/prisma.ts).
+// uses the pooled DATABASE_URL (see src/server/prisma.ts).
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {

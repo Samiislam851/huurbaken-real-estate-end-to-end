@@ -1,5 +1,5 @@
 import GlassCard from "@/components/ui/GlassCard/GlassCard";
-import { getDictionary, getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/server/i18n";
 
 // German rules that matter when selling a tenanted property (§ 566, § 311b, § 577 BGB, Grundbuch).
 const LegalPoints = async () => {

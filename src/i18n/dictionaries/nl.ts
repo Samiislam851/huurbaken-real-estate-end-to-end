@@ -95,6 +95,53 @@ const nl: Dictionary = {
       "Uw gegevens en die van uw huurders worden discreet behandeld",
     ],
   },
+  keyFigures: {
+    label: "Huurbaken in cijfers",
+    items: [
+      { value: 180, suffix: "+", label: "verhuurde woningen gekocht" },
+      { value: 0, suffix: "", label: "huurders die moesten verhuizen" },
+      { value: 1, suffix: "", label: "vast aanspreekpunt, van begin tot eind" },
+      { value: 2, suffix: "", label: "talen: Nederlands en Engels" },
+    ],
+  },
+  team: {
+    eyebrow: "Ons team",
+    titleLine1: "De mensen die u",
+    titleLine2: "echt aan de lijn krijgt",
+    intro:
+      "Geen callcenter en geen doorverbinden. Als u contact opneemt, krijgt u een van ons — en die blijft uw aanspreekpunt tot de sleutels bij de notaris worden overgedragen.",
+    members: [
+      { name: "Arjun Mehta", role: "Hoofd aankoop", note: "Zorgt dat elk bod helder, eerlijk en goed te volgen is." },
+      { name: "Daan Visser", role: "Eigenarensupport · NL & EN", note: "Vaak uw eerste aanspreekpunt — bespreekt het graag in het Nederlands." },
+      { name: "Thomas Becker", role: "Huur & juridisch", note: "Kent het Duitse huurrecht door en door, en legt het uit in gewone taal." },
+      { name: "Jonas Weber", role: "Bezichtigingen", note: "Komt één keer langs, op een moment dat u en uw huurders uitkomt." },
+    ],
+  },
+  reviews: {
+    eyebrow: "Ervaringen van eigenaren",
+    titleLine1: "In hun eigen woorden,",
+    titleLine2: "na de verkoop aan ons",
+    items: [
+      {
+        quote:
+          "Ik had de verkoop van het appartement van mijn overleden moeder twee jaar uitgesteld vanwege de huurders. Huurbaken regelde het rustig, en de huurders merkten er nauwelijks iets van.",
+        name: "Monika S.",
+        detail: "Appartement in Leipzig",
+      },
+      {
+        quote:
+          "Vanuit Utrecht zag ik op tegen de verkoop van een pand in Duitsland. Daan legde elke stap in het Nederlands uit, dus bij de notaris waren er geen verrassingen.",
+        name: "Pieter de G.",
+        detail: "Pand met zes woningen, Düsseldorf",
+      },
+      {
+        quote:
+          "Eerlijke antwoorden en een bod dat ik zelf kon narekenen. Eén bezichtiging, geen open huis, en mijn huurders bleven gewoon wonen.",
+        name: "Klaus W.",
+        detail: "Woning in Hannover",
+      },
+    ],
+  },
   contactSection: {
     title: "Eigenaar van een verhuurde woning?",
     body: "Vertel ons erover. Bel of mail ons met het type woning, de locatie en de verhuursituatie, dan nemen wij contact met u op om het vrijblijvend te bespreken.",

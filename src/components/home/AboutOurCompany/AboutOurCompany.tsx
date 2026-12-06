@@ -1,4 +1,4 @@
-import { getDictionary } from "@/i18n/server";
+import { getDictionary } from "@/server/i18n";
 
 const AboutOurCompany = async () => {
   const t = (await getDictionary()).about;

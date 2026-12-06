@@ -4,8 +4,8 @@ import { FiChevronDown } from "react-icons/fi";
 import PageHeader from "@/components/layout/PageHeader/PageHeader";
 import PrimaryButton from "@/components/ui/buttons/PrimaryButton";
 import { localizePath } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/server";
-import { alternatesFor } from "@/lib/seo";
+import { getDictionary, getLocale } from "@/server/i18n";
+import { alternatesFor } from "@/server/seo";
 import { primaryCtaHref } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {

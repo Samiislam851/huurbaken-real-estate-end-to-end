@@ -1,6 +1,6 @@
 import PrimaryButton from "@/components/ui/buttons/PrimaryButton";
 import { contact } from "@/lib/site";
-import { getDictionary } from "@/i18n/server";
+import { getDictionary } from "@/server/i18n";
 
 const ContactInfo = async () => {
   const dict = await getDictionary();

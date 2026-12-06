@@ -4,9 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
-
-
 .overflow-custom-hidden{
   overflow: hidden !important;
 }
@@ -29,9 +26,6 @@
   animation: slide-in2 1.5s ease-out;
   /* transition: all 1s ease-in; */
 }
-
-
-
 
 @keyframes slide-in {
   0% {
@@ -92,14 +86,6 @@
       padding-left: 0px;
       transform: translateX(0px);
   }
-}
-
-
-.gradient1-bg {
-  background: linear-gradient(90deg, #232358 0%, rgba(217, 217, 217, 0.00) 65.97%);
-}
-.my-color{
-  color: var(--Secondary-ash-gray, #D5D2DA);
 }
 
 /* Smooth scrolling is handled by Lenis (components/layout/SmoothScroll).

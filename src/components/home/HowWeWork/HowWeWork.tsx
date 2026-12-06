@@ -1,6 +1,6 @@
 import ArrowLineRight from "@/components/ui/decorations/ArrowLineRight";
 import HowWeWorkChildrenComponent from "@/components/home/HowWeWorkChildrenComponent/HowWeWorkChildrenComponent";
-import { getDictionary } from "@/i18n/server";
+import { getDictionary } from "@/server/i18n";
 
 // Same order as `howItWorks.steps` in the dictionaries.
 const images = [

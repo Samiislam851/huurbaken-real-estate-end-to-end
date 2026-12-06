@@ -1,5 +1,5 @@
 import { FiCheck, FiMinus } from "react-icons/fi";
-import { getDictionary, getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/server/i18n";
 
 // "Direct sale vs. open market": a table from md up, stacked cards on phones.
 const Comparison = async () => {

@@ -1,8 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { hash, verify } from "@node-rs/argon2";
-import { DEFAULT_ROLE, type Role } from "./roles";
-import type { RegisterInput } from "./schemas";
+import { DEFAULT_ROLE, type Role } from "@/lib/auth/roles";
+import type { RegisterInput } from "@/lib/auth/schemas";
 
 // TEMPORARY in-memory user store for development.
 // - Accounts live in server memory: they reset when the server restarts and are not shared

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { localizePath, locales } from "@/i18n/config";
-import { publicPages, siteUrl } from "@/lib/seo";
+import { publicPages, siteUrl } from "@/server/seo";
 
 // One entry per page and language, each listing all language versions (hreflang).
 // No `lastModified`: with Cache Components a timestamp would make this route dynamic.

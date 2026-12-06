@@ -2,7 +2,7 @@ import { FiCheckCircle } from "react-icons/fi";
 import MagneticCtaButton from "@/components/ui/buttons/MagneticCtaButton";
 import { primaryCtaHref } from "@/lib/site";
 import { localizePath } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/server/i18n";
 
 const Banner = async () => {
   const locale = await getLocale();

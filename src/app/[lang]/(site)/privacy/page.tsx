@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader/PageHeader";
-import { getDictionary, getLocale } from "@/i18n/server";
-import { alternatesFor } from "@/lib/seo";
+import { getDictionary, getLocale } from "@/server/i18n";
+import { alternatesFor } from "@/server/seo";
 import { contact } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {

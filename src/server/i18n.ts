@@ -1,12 +1,13 @@
-// Server-only helpers: `next/root-params` fails the build if imported from a Client Component.
+// Server-only: dictionaries + current locale (`next/root-params` also fails the build in Client Components).
+import "server-only";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
-import { hasLocale, type Locale } from "./config";
-import type { Dictionary } from "./dictionary-type";
+import { hasLocale, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionary-type";
 
 const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
-  en: () => import("./dictionaries/en").then((m) => m.default),
-  nl: () => import("./dictionaries/nl").then((m) => m.default),
+  en: () => import("@/i18n/dictionaries/en").then((m) => m.default),
+  nl: () => import("@/i18n/dictionaries/nl").then((m) => m.default),
 };
 
 /** The locale of the current route (the `[lang]` segment). */

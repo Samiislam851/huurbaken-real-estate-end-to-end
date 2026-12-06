@@ -1,8 +1,8 @@
 import "server-only";
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { DEFAULT_ROLE, isRole } from "./roles";
-import { loginSchema } from "./schemas";
+import { DEFAULT_ROLE, isRole } from "@/lib/auth/roles";
+import { loginSchema } from "@/lib/auth/schemas";
 import { verifyCredentials } from "./user-store";
 
 export const authOptions: NextAuthOptions = {

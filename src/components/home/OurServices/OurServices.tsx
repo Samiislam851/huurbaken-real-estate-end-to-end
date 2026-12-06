@@ -1,7 +1,7 @@
 import ArrowLineLeft from "@/components/ui/decorations/ArrowLineLeft";
 import ServicesComponent from "@/components/home/ServicesComponent/ServicesComponent";
 import { localizePath } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/server/i18n";
 import { primaryCtaHref } from "@/lib/site";
 
 // Same order as `whatWeBuy.items` in the dictionaries.

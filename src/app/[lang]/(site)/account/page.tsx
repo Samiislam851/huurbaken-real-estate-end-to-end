@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AccountOverview from "@/components/auth/AccountOverview";
 import PageHeader from "@/components/layout/PageHeader/PageHeader";
 import { localizePath } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/server/i18n";
 
 // Protected by the proxy (src/lib/auth/access.ts): signed-out visitors are sent to the login page.
 export async function generateMetadata(): Promise<Metadata> {

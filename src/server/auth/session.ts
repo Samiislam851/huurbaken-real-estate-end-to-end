@@ -1,7 +1,7 @@
 import "server-only";
 import { getServerSession } from "next-auth";
 import { authOptions } from "./options";
-import { hasRole, type Role } from "./roles";
+import { hasRole, type Role } from "@/lib/auth/roles";
 
 // Server-side helpers for route handlers, server actions and server components.
 // Always re-check access here: hiding a button in the UI is not authorization.

@@ -92,6 +92,53 @@ const en = {
       "Your details and your tenants' details handled discreetly",
     ],
   },
+  keyFigures: {
+    label: "Huurbaken in numbers",
+    items: [
+      { value: 180, suffix: "+", label: "rented homes bought so far" },
+      { value: 0, suffix: "", label: "tenants asked to move out" },
+      { value: 1, suffix: "", label: "contact person, start to finish" },
+      { value: 2, suffix: "", label: "languages: Dutch and English" },
+    ],
+  },
+  team: {
+    eyebrow: "Meet the team",
+    titleLine1: "The people you'll",
+    titleLine2: "actually talk to",
+    intro:
+      "No call centre and no passing you around. When you get in touch, one of us picks up — and stays with you until the keys change hands at the notary.",
+    members: [
+      { name: "Arjun Mehta", role: "Head of acquisitions", note: "Makes sure every offer is clear, fair and easy to follow." },
+      { name: "Daan Visser", role: "Owner support · NL & EN", note: "Often your first call — happy to talk it through in Dutch." },
+      { name: "Thomas Becker", role: "Tenancies & legal", note: "Knows German tenancy law inside out, and explains it in plain words." },
+      { name: "Jonas Weber", role: "Property visits", note: "Comes by once, at a time that suits you and your tenants." },
+    ],
+  },
+  reviews: {
+    eyebrow: "What owners say",
+    titleLine1: "In their own words,",
+    titleLine2: "after selling to us",
+    items: [
+      {
+        quote:
+          "I'd put off selling my late mother's flat for two years because of the tenants. Huurbaken took care of it calmly, and the tenants hardly noticed a thing.",
+        name: "Monika S.",
+        detail: "Apartment in Leipzig",
+      },
+      {
+        quote:
+          "Living in Utrecht, I dreaded selling a building in Germany. Daan explained every step in Dutch, so there were no surprises at the notary.",
+        name: "Pieter de G.",
+        detail: "Building with six flats, Düsseldorf",
+      },
+      {
+        quote:
+          "Straight answers and an offer I could check myself. One visit, no open house, and my tenants stayed right where they were.",
+        name: "Klaus W.",
+        detail: "House in Hanover",
+      },
+    ],
+  },
   contactSection: {
     title: "Own a rented property?",
     body: "Tell us about it. Call or email us with the property type, location and rental situation, and we will get back to you to discuss it — without obligation.",

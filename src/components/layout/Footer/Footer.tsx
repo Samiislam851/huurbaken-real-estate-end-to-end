@@ -2,7 +2,7 @@ import ScrollToTopButton from "./ScrollToTopButton";
 import Link from "next/link";
 import { contact, navLinks } from "@/lib/site";
 import { localizePath } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/server";
+import { getDictionary, getLocale } from "@/server/i18n";
 
 const Footer = async () => {
   const locale = await getLocale();

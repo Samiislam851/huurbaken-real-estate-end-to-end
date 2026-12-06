@@ -4,8 +4,8 @@ import "../globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll/SmoothScroll";
 import AuthProvider from "@/components/auth/AuthProvider";
 import { locales } from "@/i18n/config";
-import { getDictionary, getLocale } from "@/i18n/server";
-import { alternatesFor, siteUrl } from "@/lib/seo";
+import { getDictionary, getLocale } from "@/server/i18n";
+import { alternatesFor, siteUrl } from "@/server/seo";
 
 const saira = Saira_Semi_Condensed({
   subsets: ["latin"],

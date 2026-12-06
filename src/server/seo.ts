@@ -1,3 +1,4 @@
+import "server-only";
 import type { Metadata } from "next";
 import { defaultLocale, localizePath, locales, type Locale } from "@/i18n/config";
 
@@ -5,7 +6,7 @@ import { defaultLocale, localizePath, locales, type Locale } from "@/i18n/config
 // Set APP_URL in production (e.g. https://huurbaken.com); on Vercel the production
 // domain is used automatically when APP_URL is missing.
 export const siteUrl = (
-  process.env.APP_URL ??
+  process.env.APP_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000")

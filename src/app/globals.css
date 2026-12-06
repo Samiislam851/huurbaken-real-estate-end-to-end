@@ -1,26 +1,103 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+
+.overflow-custom-hidden{
+  overflow: hidden !important;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.appear-animation {
+  animation: slide-in 1.5s ease-out;
+  transition: all 1s ease-in;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.appear-animation1 {
+  animation: slide-up 1s ease-out;
+  transition: all 1.5s ease-in;
+}
+.appear-animation1-2 {
+  animation: slide-up 1.3s ease-out;
+  transition: all 2s ease-in;
+}
+
+.appear-animation2 {
+  animation: slide-in2 1.5s ease-out;
+  /* transition: all 1s ease-in; */
+}
+
+
+
+
+@keyframes slide-in {
+  0% {
+      opacity: 0;
+      transform: translateX(-200px);
+  }
+
+  50% {
+      opacity: 0;
+      /* transform: translateX(-200px) ; */
+  }
+
+  70% {
+      opacity: .2;
+  }
+
+  100% {
+      opacity: 1;
+      padding-left: 0px;
+      transform: translateX(0px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes slide-up {
+  0% {
+      opacity: 0;
+      transform: translateY(200px);
+  }
+
+  30% {
+      opacity: 0;
+      /* transform: translateX(-200px) ; */
+  }
+  100% {
+      opacity: 1;
+      padding-left: 0px;
+      transform: translateY(0px);
+  }
+}
+
+@keyframes slide-in2 {
+  0% {
+      opacity: 0;
+      transform: translateX(300px);
+  }
+
+  50% {
+      opacity: .1;
+      /* transform: translateX(-200px) ; */
+  }
+
+  70% {
+      /* opacity: ; */
+  }
+
+  100% {
+      opacity: 1;
+      padding-left: 0px;
+      transform: translateX(0px);
+  }
+}
+
+
+.gradient1-bg {
+  background: linear-gradient(90deg, #232358 0%, rgba(217, 217, 217, 0.00) 65.97%);
+}
+.my-color{
+  color: var(--Secondary-ash-gray, #D5D2DA);
 }

@@ -15,8 +15,8 @@ const HowWeWorkChildrenComponent = ({ data, i }: HowWeWorkChildrenComponentProps
   return (
     <div className="p-5 relative">
       <div className="flex flex-col gap-2 items-center justify-center text-center z-[100]">
-        <div className="w-[50px] h-[50px] md:w-[100px] md:h-[100px] p-2 bg-white rounded-full">
-          <img src={data.image} alt="" />
+        <div className="w-[80px] h-[80px] md:w-[130px] md:h-[130px] shrink-0 p-4 md:p-6 bg-white rounded-full flex items-center justify-center overflow-hidden">
+          <img src={data.image} className="w-full h-full object-contain" alt="" />
         </div>
         <div>
           <h3 className="text-xl py-2">{data.title}</h3>

@@ -1,5 +1,4 @@
 import ArrowLineRight from "@/components/ui/decorations/ArrowLineRight";
-import SingleLine from "@/components/ui/decorations/SingleLine";
 import HowWeWorkChildrenComponent, {
   type WorkingStep,
 } from "@/components/home/HowWeWorkChildrenComponent/HowWeWorkChildrenComponent";
@@ -38,12 +37,12 @@ const HowWeWork = () => {
             </div>
           </div>
 
-          <div className="basis-[70%] md:basis-1/2 bottom-10   px-5 md:px-16   max-w-[1600px] mx-auto">
+          <div className="basis-[70%] md:basis-1/2 bottom-10   px-5 lg:px-16   max-w-[1600px] mx-auto">
             <div className="flex gap-2">
               <img src="/assets/images/icons/two-bars.svg" className="w-[60px]" alt="" />
               <h3 className="text-xl md:text-3xl my-2 font-semibold z-10">How It Works</h3>
             </div>
-            <h2 className="text-2xl md:text-5xl md:py-5 font-medium md:font-bold">
+            <h2 className="text-2xl md:text-4xl lg:text-5xl md:py-5 font-medium md:font-bold">
               Four Steps From <br />
               Inquiry To Sale
             </h2>
@@ -55,10 +54,6 @@ const HowWeWork = () => {
             {steps.map((data, i) => (
               <HowWeWorkChildrenComponent key={i} i={i + 1} data={data} />
             ))}
-          </div>
-
-          <div className=" absolute top-5 z-[5]">
-            <SingleLine />
           </div>
         </div>
       </div>

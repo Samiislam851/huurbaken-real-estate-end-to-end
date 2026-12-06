@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getToken } from "next-auth/jwt";
 import { defaultLocale, hasLocale, localeCookie, locales, type Locale } from "@/i18n/config";
+import { afterLoginPath, findProtectedRoute, isGuestOnlyRoute } from "@/lib/auth/access";
+import { hasRole } from "@/lib/auth/roles";
 
 // Pick the best supported locale from an Accept-Language header,
 // e.g. "nl-NL,nl;q=0.9,en;q=0.8" -> "nl".
@@ -17,9 +20,32 @@ function fromAcceptLanguage(header: string | null): Locale | undefined {
   return ranked.map((entry) => entry.lang).find((lang) => hasLocale(lang)) as Locale | undefined;
 }
 
-export function proxy(request: NextRequest) {
+// Route guard: login required for protected routes (and the right role, when a rule lists roles);
+// signed-in users skip the login/register pages. Rules live in src/lib/auth/access.ts.
+// This is a fast first check — API routes must still verify with requireUser() themselves.
+async function guard(request: NextRequest, locale: Locale) {
+  const { pathname, search } = request.nextUrl;
+  const path = pathname.slice(locale.length + 1) || "/";
+  const rule = findProtectedRoute(path);
+  const guestOnly = isGuestOnlyRoute(path);
+  if (!rule && !guestOnly) return;
+
+  const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
+  const redirectTo = (target: string) => NextResponse.redirect(new URL(target, request.url));
+
+  if (rule && !token) {
+    const login = new URL(`/${locale}/login`, request.url);
+    login.searchParams.set("callbackUrl", pathname + search);
+    return NextResponse.redirect(login);
+  }
+  if (rule && !hasRole(token?.role, rule.roles)) return redirectTo(`/${locale}`);
+  if (guestOnly && token) return redirectTo(`/${locale}${afterLoginPath}`);
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (locales.some((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`))) return;
+  const current = locales.find((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`));
+  if (current) return guard(request, current);
 
   // An explicit choice from the language switch wins over the browser setting.
   const saved = request.cookies.get(localeCookie)?.value;

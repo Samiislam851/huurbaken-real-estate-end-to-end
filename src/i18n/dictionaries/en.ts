@@ -14,6 +14,8 @@ const en = {
       contact: "Contact",
     },
     login: "Login",
+    account: "My account",
+    logout: "Log out",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     mainNav: "Main",
@@ -258,7 +260,13 @@ const en = {
     backToSite: "Back to website",
     showPassword: "Show password",
     hidePassword: "Hide password",
-    notConnected: "Sign-in is not connected yet — this is a preview of the screen.",
+    signingIn: "Signing in…",
+    creatingAccount: "Creating account…",
+    errors: {
+      invalidCredentials: "Email or password is incorrect.",
+      registrationFailed: "We couldn't create an account with these details. If you already have one, sign in instead.",
+      generic: "Something went wrong. Please try again.",
+    },
     login: {
       meta: { title: "Owner login — Huurbaken", description: "Sign in to your Huurbaken owner account." },
       title: "Owner login",
@@ -290,6 +298,17 @@ const en = {
       haveAccount: "Already have an account?",
       signIn: "Sign in",
     },
+  },
+  accountPage: {
+    meta: { title: "My account — Huurbaken", description: "Your Huurbaken owner account." },
+    eyebrow: "My account",
+    welcome: "Welcome,",
+    intro: "You are signed in. The properties you submit will appear here.",
+    details: "Account details",
+    name: "Name",
+    email: "Email",
+    role: "Role",
+    logout: "Log out",
   },
   privacyPage: {
     meta: {

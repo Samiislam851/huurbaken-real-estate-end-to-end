@@ -3,8 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FaFacebook, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
-import { FiClock, FiMapPin, FiMenu, FiPhone, FiX } from "react-icons/fi";
-import { contact, loginHref, navLinks, socials } from "@/lib/site";
+import { FiClock, FiLogOut, FiMapPin, FiMenu, FiPhone, FiUser, FiX } from "react-icons/fi";
+import { signOut } from "next-auth/react";
+import { accountHref, contact, loginHref, navLinks, socials } from "@/lib/site";
+import { useCurrentUser } from "@/lib/auth/use-current-user";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary-type";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -36,6 +38,11 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
     setOpen(false);
   };
   const localHref = (path: string) => localizePath(locale, path);
+  const { isAuthenticated } = useCurrentUser();
+  const logOut = () => {
+    closeMenuForLink();
+    signOut({ callbackUrl: localHref("/") });
+  };
 
   return (
     <header className="relative z-50 shadow-md">
@@ -97,12 +104,33 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
                 </li>
               ))}
             </ul>
-            <Link
-              href={localHref(loginHref)}
-              className="whitespace-nowrap text-base xl:text-lg bg-brandLight hover:bg-brand text-white px-5 xl:px-7 py-2.5 rounded-md transition-colors"
-            >
-              {dict.login}
-            </Link>
+            {isAuthenticated ? (
+              <div className="flex items-center gap-2">
+                <Link
+                  href={localHref(accountHref)}
+                  className="inline-flex items-center gap-2 whitespace-nowrap text-base xl:text-lg bg-brandLight hover:bg-brand text-white px-5 xl:px-6 py-2.5 rounded-md transition-colors"
+                >
+                  <FiUser aria-hidden />
+                  {dict.account}
+                </Link>
+                <button
+                  type="button"
+                  onClick={logOut}
+                  title={dict.logout}
+                  className="inline-flex items-center gap-2 rounded-md px-3 py-2.5 text-gray-700 hover:text-brand transition-colors"
+                >
+                  <FiLogOut aria-hidden size={18} />
+                  <span className="sr-only xl:not-sr-only">{dict.logout}</span>
+                </button>
+              </div>
+            ) : (
+              <Link
+                href={localHref(loginHref)}
+                className="whitespace-nowrap text-base xl:text-lg bg-brandLight hover:bg-brand text-white px-5 xl:px-7 py-2.5 rounded-md transition-colors"
+              >
+                {dict.login}
+              </Link>
+            )}
           </nav>
 
           <button
@@ -137,14 +165,35 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
                 </Link>
               </li>
             ))}
-            <li className="pt-4">
-              <Link
-                href={localHref(loginHref)}
-                onClick={closeMenuForLink}
-                className="block text-center text-lg bg-brandLight hover:bg-brand text-white px-7 py-2.5 rounded-md transition-colors"
-              >
-                {dict.login}
-              </Link>
+            <li className="pt-4 flex flex-col gap-2">
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    href={localHref(accountHref)}
+                    onClick={closeMenuForLink}
+                    className="flex items-center justify-center gap-2 text-lg bg-brandLight hover:bg-brand text-white px-7 py-2.5 rounded-md transition-colors"
+                  >
+                    <FiUser aria-hidden />
+                    {dict.account}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={logOut}
+                    className="flex items-center justify-center gap-2 text-lg text-gray-700 hover:text-brand px-7 py-2.5 rounded-md border border-gray-200 transition-colors"
+                  >
+                    <FiLogOut aria-hidden />
+                    {dict.logout}
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href={localHref(loginHref)}
+                  onClick={closeMenuForLink}
+                  className="block text-center text-lg bg-brandLight hover:bg-brand text-white px-7 py-2.5 rounded-md transition-colors"
+                >
+                  {dict.login}
+                </Link>
+              )}
             </li>
           </ul>
         </nav>

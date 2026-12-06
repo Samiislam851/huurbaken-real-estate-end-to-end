@@ -17,6 +17,8 @@ const nl: Dictionary = {
       contact: "Contact",
     },
     login: "Inloggen",
+    account: "Mijn account",
+    logout: "Uitloggen",
     openMenu: "Menu openen",
     closeMenu: "Menu sluiten",
     mainNav: "Hoofdmenu",
@@ -263,7 +265,13 @@ const nl: Dictionary = {
     backToSite: "Terug naar de website",
     showPassword: "Wachtwoord tonen",
     hidePassword: "Wachtwoord verbergen",
-    notConnected: "Inloggen is nog niet gekoppeld — dit is een voorbeeld van het scherm.",
+    signingIn: "Bezig met inloggen…",
+    creatingAccount: "Account wordt aangemaakt…",
+    errors: {
+      invalidCredentials: "E-mailadres of wachtwoord is onjuist.",
+      registrationFailed: "We konden met deze gegevens geen account aanmaken. Heeft u al een account? Log dan in.",
+      generic: "Er ging iets mis. Probeer het opnieuw.",
+    },
     login: {
       meta: { title: "Inloggen eigenaar — Huurbaken", description: "Log in op uw Huurbaken-account als eigenaar." },
       title: "Inloggen eigenaar",
@@ -298,6 +306,17 @@ const nl: Dictionary = {
       haveAccount: "Heeft u al een account?",
       signIn: "Inloggen",
     },
+  },
+  accountPage: {
+    meta: { title: "Mijn account — Huurbaken", description: "Uw Huurbaken-account als eigenaar." },
+    eyebrow: "Mijn account",
+    welcome: "Welkom,",
+    intro: "U bent ingelogd. De woningen die u indient, verschijnen hier.",
+    details: "Accountgegevens",
+    name: "Naam",
+    email: "E-mail",
+    role: "Rol",
+    logout: "Uitloggen",
   },
   privacyPage: {
     meta: {

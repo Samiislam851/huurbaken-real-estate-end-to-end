@@ -1,17 +1,50 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 import type { Dictionary } from "@/i18n/dictionary-type";
-import { PasswordField, SubmitButton, TextField } from "./fields";
+import { safeCallbackUrl } from "@/lib/auth/access";
+import { FormError, PasswordField, SubmitButton, TextField } from "./fields";
 
 interface LoginFormProps {
   t: Dictionary["auth"];
   registerHref: string;
   forgotHref: string;
+  /** Where to go after signing in when the URL has no (safe) ?callbackUrl=. */
+  defaultRedirect: string;
 }
 
-const LoginForm = ({ t, registerHref, forgotHref }: LoginFormProps) => {
+const LoginForm = ({ t, registerHref, forgotHref, defaultRedirect }: LoginFormProps) => {
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const l = t.login;
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    setPending(true);
+    setError(null);
+
+    const result = await signIn("credentials", {
+      email: form.get("email"),
+      password: form.get("password"),
+      redirect: false,
+    });
+
+    if (result?.ok && !result.error) {
+      // ?callbackUrl= is set by the proxy when a protected page sent the visitor here.
+      const callbackUrl = new URLSearchParams(window.location.search).get("callbackUrl");
+      router.replace(safeCallbackUrl(callbackUrl, defaultRedirect));
+      router.refresh();
+      return;
+    }
+
+    setPending(false);
+    setError(result?.error === "CredentialsSignin" ? t.errors.invalidCredentials : t.errors.generic);
+  };
 
   return (
     <>
@@ -21,8 +54,7 @@ const LoginForm = ({ t, registerHref, forgotHref }: LoginFormProps) => {
           <p className="pt-1 text-gray-500">{l.subtitle}</p>
         </div>
 
-        {/* No authentication yet: preventDefault keeps the password out of the URL. */}
-        <form onSubmit={(e) => e.preventDefault()} className="mt-8 flex flex-col gap-5">
+        <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-5">
           <TextField
             id="email"
             label={l.email}
@@ -49,8 +81,9 @@ const LoginForm = ({ t, registerHref, forgotHref }: LoginFormProps) => {
             </Link>
           </div>
 
+          <FormError message={error} />
           <div className="pt-2">
-            <SubmitButton>{l.submit}</SubmitButton>
+            <SubmitButton pending={pending}>{pending ? t.signingIn : l.submit}</SubmitButton>
           </div>
         </form>
       </div>

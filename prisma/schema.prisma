@@ -1,0 +1,13 @@
+// Prisma schema — https://pris.ly/d/prisma-schema
+// Connection URLs live in prisma.config.ts (CLI) and src/lib/prisma.ts (runtime).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Models go here.

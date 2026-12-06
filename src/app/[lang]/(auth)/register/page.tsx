@@ -3,8 +3,8 @@ import AuthShell from "@/components/auth/AuthShell";
 import RegisterForm from "@/components/auth/RegisterForm";
 import { localizePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
-import { alternatesFor } from "@/lib/seo";
-import { loginHref, registerHref } from "@/lib/site";
+import { afterLoginPath } from "@/lib/auth/access";
+import { loginHref } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -12,7 +12,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t.meta.title,
     description: t.meta.description,
-    alternates: alternatesFor(locale, registerHref),
     robots: { index: false, follow: true },
   };
 }
@@ -27,6 +26,7 @@ export default async function RegisterPage() {
         t={dict.auth}
         loginHref={localizePath(locale, loginHref)}
         privacyHref={localizePath(locale, "/privacy")}
+        afterRegisterHref={localizePath(locale, afterLoginPath)}
       />
     </AuthShell>
   );

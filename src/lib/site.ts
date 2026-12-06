@@ -20,6 +20,8 @@ export const socials = {
 // Owner login and registration (UI only for now; authentication is not wired up yet).
 export const loginHref = "/login";
 export const registerHref = "/register";
+// Signed-in owner area (protected by the proxy, see src/lib/auth/access.ts).
+export const accountHref = "/account";
 
 // Primary call to action. Points at the contact section until the
 // /sell-your-property inquiry form exists.

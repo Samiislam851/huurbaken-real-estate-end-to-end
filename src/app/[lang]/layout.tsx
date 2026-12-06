@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Saira_Semi_Condensed } from "next/font/google";
 import "../globals.css";
 import SmoothScroll from "@/components/layout/SmoothScroll/SmoothScroll";
+import AuthProvider from "@/components/auth/AuthProvider";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { alternatesFor, siteUrl } from "@/lib/seo";
@@ -41,7 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <SmoothScroll>
           {/* Header and footer live in (site)/layout.tsx; (auth) pages are full-screen. */}
           <div id="top" className="font-Saira">
-            {children}
+            <AuthProvider>{children}</AuthProvider>
           </div>
         </SmoothScroll>
       </body>

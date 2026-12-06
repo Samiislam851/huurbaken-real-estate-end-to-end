@@ -49,18 +49,20 @@ export const PasswordField = ({ id, label, showLabel, hideLabel, ...input }: Pas
   );
 };
 
-export const SubmitButton = ({ children }: { children: string }) => (
+export const SubmitButton = ({ children, pending = false }: { children: string; pending?: boolean }) => (
   <button
     type="submit"
-    className="h-12 w-full rounded-lg bg-brandDark font-medium text-white transition-colors hover:bg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brandLight focus-visible:ring-offset-2"
+    disabled={pending}
+    aria-busy={pending}
+    className="h-12 w-full rounded-lg bg-brandDark font-medium text-white transition-colors hover:bg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brandLight focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70"
   >
     {children}
   </button>
 );
 
-// Shown after submit while authentication is not wired up yet.
-export const PreviewNotice = ({ message }: { message: string }) => (
-  <p role="status" className="rounded-lg bg-brandPale px-4 py-3 text-sm text-brandDark">
-    {message}
-  </p>
-);
+export const FormError = ({ message }: { message: string | null }) =>
+  message ? (
+    <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+      {message}
+    </p>
+  ) : null;

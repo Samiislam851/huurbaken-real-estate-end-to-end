@@ -2,24 +2,54 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { signIn } from "next-auth/react";
 import type { Dictionary } from "@/i18n/dictionary-type";
-import { PasswordField, PreviewNotice, SubmitButton, TextField } from "./fields";
+import { FormError, PasswordField, SubmitButton, TextField } from "./fields";
 
 interface RegisterFormProps {
   t: Dictionary["auth"];
   loginHref: string;
   privacyHref: string;
+  /** Where to go once the new account is signed in. */
+  afterRegisterHref: string;
 }
 
-// Owner sign-up: name, email, password, optional phone (no email verification, per the system map).
-// UI only: the submit handler is a placeholder until authentication is chosen.
-const RegisterForm = ({ t, loginHref, privacyHref }: RegisterFormProps) => {
-  const [submitted, setSubmitted] = useState(false);
+// Sign-up: name, email, password, optional phone (no email verification, per the system map).
+// Creates the account via /api/auth/register, then signs in with NextAuth.
+const RegisterForm = ({ t, loginHref, privacyHref, afterRegisterHref }: RegisterFormProps) => {
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const r = t.register;
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    const form = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    setPending(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        setError(res.status === 400 ? t.errors.registrationFailed : t.errors.generic);
+        setPending(false);
+        return;
+      }
+
+      const result = await signIn("credentials", { email: form.email, password: form.password, redirect: false });
+      if (!result?.ok || result.error) throw new Error(result?.error ?? "sign-in failed");
+
+      router.replace(afterRegisterHref);
+      router.refresh();
+    } catch {
+      setError(t.errors.generic);
+      setPending(false);
+    }
   };
 
   return (
@@ -60,8 +90,8 @@ const RegisterForm = ({ t, loginHref, privacyHref }: RegisterFormProps) => {
             .
           </p>
 
-          <SubmitButton>{r.submit}</SubmitButton>
-          {submitted && <PreviewNotice message={t.notConnected} />}
+          <FormError message={error} />
+          <SubmitButton pending={pending}>{pending ? t.creatingAccount : r.submit}</SubmitButton>
         </form>
       </div>
 

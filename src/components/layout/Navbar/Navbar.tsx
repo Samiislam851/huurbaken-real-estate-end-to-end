@@ -149,7 +149,7 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
           </ul>
         </nav>
       </div>
-    </header>
+      </header>
   );
 };
 

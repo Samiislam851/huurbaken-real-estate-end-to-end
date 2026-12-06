@@ -7,7 +7,7 @@ const LegalPoints = async () => {
   const t = dict.legal;
 
   return (
-    <section id="legal" className="scroll-mt-10 relative isolate overflow-hidden bg-brandDark text-white">
+    <section id="legal" className="scroll-mt-16 relative isolate overflow-hidden bg-brandDark text-white">
       {/* Soft light blobs behind the glass cards — what the frosted glass blurs. */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-24 -left-24 h-[28rem] w-[28rem] rounded-full bg-brandLight/25 blur-3xl" />

@@ -17,8 +17,9 @@ export const socials = {
 
 // Paths are locale-free; prefix them with `localizePath()` from src/i18n/config.
 
-// Owner login. The page does not exist yet.
+// Owner login and registration (UI only for now; authentication is not wired up yet).
 export const loginHref = "/login";
+export const registerHref = "/register";
 
 // Primary call to action. Points at the contact section until the
 // /sell-your-property inquiry form exists.

@@ -7,7 +7,7 @@ const ContactInfo = async () => {
   const t = dict.contactSection;
 
   return (
-    <div id="contact" className="scroll-mt-10 border-t-brand border-t-2 pt-2 mt-24">
+    <div id="contact" className="scroll-mt-16 border-t-brand border-t-2 pt-2 mt-24">
       <div className="px-5 md:px-16 pt-16 max-w-[1600px] mx-auto text-center">
         <h2 className="text-2xl md:text-5xl font-medium md:font-bold">{t.title}</h2>
         <p className="pt-4 pb-8 md:w-1/2 mx-auto">

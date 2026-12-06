@@ -14,7 +14,7 @@ const OurServices = async () => {
   const ctaHref = localizePath(locale, primaryCtaHref);
 
   return (
-    <div id="what-we-buy" className="scroll-mt-10 px-5 md:px-16   max-w-[1600px] mx-auto">
+    <div id="what-we-buy" className="scroll-mt-16 px-5 md:px-16   max-w-[1600px] mx-auto">
       <div className="relative my-24  z-[100]">
         <div className="absolute scale-[.4] md:scale-100 right-[-80%] top-[-10%]  md:right-[-10%] z-[-100]">
           <div className=" md:w-full">

@@ -7,7 +7,7 @@ const Comparison = async () => {
   const t = dict.comparison;
 
   return (
-    <section id="comparison" className="scroll-mt-10 px-5 md:px-16 py-20 md:py-28 max-w-[1600px] mx-auto">
+    <section id="comparison" className="scroll-mt-16 px-5 md:px-16 py-20 md:py-28 max-w-[1600px] mx-auto">
       <div className="flex gap-2">
         <img src="/assets/images/icons/two-bars.svg" className="w-[60px]" alt="" />
         <h3 className="text-xl md:text-3xl my-2 font-semibold">{t.eyebrow}</h3>

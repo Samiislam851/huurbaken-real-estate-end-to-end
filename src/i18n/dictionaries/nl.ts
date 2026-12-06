@@ -32,6 +32,7 @@ const nl: Dictionary = {
   cta: {
     assess: "Beoordeel uw woning",
     callUs: "Bel ons",
+    submitDetails: "Woninggegevens indienen",
     checkSuitability: "Bekijk of het past",
   },
   banner: {
@@ -86,6 +87,7 @@ const nl: Dictionary = {
   },
   about: {
     eyebrow: "Waarom Huurbaken",
+    cta: "Aan de slag",
     titleLine1: "Een eenvoudige verkoop",
     titleLine2: "van verhuurd vastgoed",
     body: "Verhuurd vastgoed is op de vrije markt vaak lastig te verkopen. Wij zijn juist in deze woningen gespecialiseerd: bewoonde woningen zijn voor ons geen complicatie, maar precies wat we zoeken.",

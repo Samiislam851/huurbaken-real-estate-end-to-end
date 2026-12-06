@@ -133,7 +133,7 @@ export default async function MyPropertyPage({ params }: { params: Promise<{ id:
   const t = (await getDictionary(await getLocale())).myProperties;
   return (
     <div className="font-Saira">
-      <PageHeader eyebrow={t.eyebrow} title={t.title} />
+      <PageHeader compact eyebrow={t.eyebrow} title={t.title} />
       <div className="px-5 md:px-16 py-16 md:py-20 max-w-3xl mx-auto">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-brandPale" aria-busy="true" />}>
           <LeadDetail params={params} />

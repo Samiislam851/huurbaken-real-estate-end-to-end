@@ -1,23 +1,34 @@
+import Link from "next/link";
 import PrimaryButton from "@/components/ui/buttons/PrimaryButton";
-import { contact } from "@/lib/site";
-import { getDictionary } from "@/server/i18n";
+import { localizePath } from "@/i18n/config";
+import { contact, sellHref } from "@/lib/site";
+import { getDictionary, getLocale } from "@/server/i18n";
 
 const ContactInfo = async () => {
-  const dict = await getDictionary();
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
   const t = dict.contactSection;
 
   return (
-    <div id="contact" className="scroll-mt-16 border-t-brand border-t-2 pt-2 mt-24">
+    <div id="contact" className="scroll-mt-16 border-t-brand border-t-2 pt-2">
       <div className="px-5 md:px-16 pt-16 max-w-[1600px] mx-auto text-center">
         <h2 className="text-2xl md:text-5xl font-medium md:font-bold">{t.title}</h2>
         <p className="pt-4 pb-8 md:w-1/2 mx-auto">
           {t.body}
         </p>
-        <a href={`tel:${contact.phoneHref}`} className="inline-block">
-          <PrimaryButton>
-            <span className="uppercase">{dict.cta.callUs}</span>
-          </PrimaryButton>
-        </a>
+        <div className="flex flex-wrap items-center justify-center gap-4 pb-12 md:pb-16">
+          <a href={`tel:${contact.phoneHref}`} className="inline-block">
+            <PrimaryButton>
+              <span className="uppercase">{dict.cta.callUs}</span>
+            </PrimaryButton>
+          </a>
+          {/* Login required: signed-out visitors are sent to login and back to the form (proxy). */}
+          <Link href={localizePath(locale, sellHref)} className="inline-block">
+            <PrimaryButton shine>
+              <span className="uppercase">{dict.cta.submitDetails}</span>
+            </PrimaryButton>
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3  mx-auto  px-5 md:px-16   max-w-[1600px]">

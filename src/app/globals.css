@@ -90,3 +90,38 @@
 
 /* Smooth scrolling is handled by Lenis (components/layout/SmoothScroll).
    Don't set CSS scroll-behavior: smooth — it fights Lenis's animation. */
+
+/* Shine: a soft band of light sweeps across a button from left to right every few seconds.
+   The sweep takes ~1.8s of each 4s cycle (ease-in-out), then rests. Sits behind the label,
+   pauses while hovered, and is off for visitors who prefer reduced motion. */
+@keyframes shine-sweep {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  45%, 100% { transform: translateX(360%) skewX(-20deg); }
+}
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0.38) 50%, rgba(255, 255, 255, 0.28) 55%, transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: shine-sweep 4s cubic-bezier(0.45, 0, 0.25, 1) 0.3s infinite;
+  pointer-events: none;
+}
+.shine:hover::after,
+.shine:focus-visible::after {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shine::after {
+    display: none;
+  }
+}

@@ -29,6 +29,7 @@ const en = {
   cta: {
     assess: "Assess your property",
     callUs: "Call us",
+    submitDetails: "Submit property details",
     checkSuitability: "Check mine",
   },
   banner: {
@@ -83,6 +84,7 @@ const en = {
   },
   about: {
     eyebrow: "Why Huurbaken",
+    cta: "Let's go",
     titleLine1: "A straightforward sale",
     titleLine2: "for rented property",
     body: "Rented property is often hard to sell on the open market. We specialise in exactly these properties, so occupied homes are what we look for, not a complication.",

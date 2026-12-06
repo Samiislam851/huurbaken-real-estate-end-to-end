@@ -17,7 +17,7 @@ export default async function AccountPage() {
 
   return (
     <div className="font-Saira">
-      <PageHeader eyebrow={t.eyebrow} title={t.details} />
+      <PageHeader compact eyebrow={t.eyebrow} title={t.details} />
       <div className="px-5 md:px-16 py-16 md:py-20 max-w-3xl mx-auto">
         <AccountOverview t={t} logoutHref={localizePath(locale, "/")} propertiesHref={localizePath(locale, myPropertiesHref)} />
       </div>

@@ -1,3 +1,4 @@
+import PrimaryButton from "@/components/ui/buttons/PrimaryButton";
 import { getDictionary } from "@/server/i18n";
 
 const AboutOurCompany = async () => {
@@ -5,7 +6,7 @@ const AboutOurCompany = async () => {
 
   return (
     <div id="about" className="scroll-mt-16 bg-brandPale">
-      <div className="flex flex-col md:flex-row gap-5 justify-center items-center py-20 px-5 md:px-16 w-full  max-w-[1600px] mx-auto">
+      <div className="flex flex-col md:flex-row gap-10 md:gap-16 justify-center items-center py-20 px-5 md:px-16 w-full  max-w-[1600px] mx-auto">
         <div className="basis-1/2 w-full">
           <img
             src="/assets/images/canal-houses.jpg"
@@ -31,6 +32,12 @@ const AboutOurCompany = async () => {
               </li>
             ))}
           </ul>
+          {/* Same-page anchor: SmoothScroll glides there (honours the section's scroll margin). */}
+          <a href="#contact" className="inline-block">
+            <PrimaryButton tone="dark">
+              <span className="uppercase">{t.cta}</span>
+            </PrimaryButton>
+          </a>
         </div>
       </div>
     </div>

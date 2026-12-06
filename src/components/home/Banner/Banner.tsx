@@ -14,7 +14,7 @@ const Banner = async () => {
       style={{ backgroundImage: `url('/assets/images/banner-header.jpeg')` }}
       className="bg-cover bg-center bg-no-repeat"
     >
-      <div className="bg-gradient-to-r from-brandDark/90 via-brandDark/60 to-transparent">
+      <div className="bg-gradient-to-r from-brandDark/80 via-brandDark/45 via-30% to-transparent to-70%">
         <div className=" text-white h-fit py-20 px-5 md:px-16  max-w-[1600px] mx-auto ">
           <div className="flex justify-start  items-center gap-2">
             <div>
@@ -34,7 +34,7 @@ const Banner = async () => {
           </p>
 
           <div className="appear-animation">
-            <MagneticCtaButton href={localizePath(locale, eligibilityHref)}>{dict.cta.assess}</MagneticCtaButton>
+            <MagneticCtaButton className="shine" href={localizePath(locale, eligibilityHref)}>{dict.cta.assess}</MagneticCtaButton>
           </div>
 
           <ul className="appear-animation1-2 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 pt-10">

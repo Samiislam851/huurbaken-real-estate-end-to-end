@@ -27,7 +27,7 @@ const en = {
   },
   cta: {
     discuss: "Discuss your property",
-    checkSuitability: "Check suitability",
+    checkSuitability: "Check mine",
   },
   banner: {
     eyebrow: "For property owners",

@@ -17,7 +17,14 @@ async function refreshAccessToken(token: JWT): Promise<JWT> {
   if (!user) return { ...token, accessToken: undefined, accessTokenExpires: 0, error: "RefreshTokenError" };
 
   const access = await signAccessToken(user);
-  return { ...token, role: user.role, accessToken: access.token, accessTokenExpires: access.expiresAt, error: undefined };
+  return {
+    ...token,
+    role: user.role,
+    permissions: user.permissions,
+    accessToken: access.token,
+    accessTokenExpires: access.expiresAt,
+    error: undefined,
+  };
 }
 
 export const authOptions: NextAuthOptions = {
@@ -36,7 +43,9 @@ export const authOptions: NextAuthOptions = {
         if (!parsed.success) return null;
         const user = await verifyCredentials(parsed.data.email, parsed.data.password);
         // Returning null gives the client a generic error: no hint whether the email exists.
-        return user ? { id: user.id, name: user.name, email: user.email, role: user.role } : null;
+        return user
+          ? { id: user.id, name: user.name, email: user.email, role: user.role, permissions: user.permissions }
+          : null;
       },
     }),
   ],
@@ -49,6 +58,7 @@ export const authOptions: NextAuthOptions = {
           ...token,
           id: user.id,
           role: user.role,
+          permissions: user.permissions,
           accessToken: access.token,
           accessTokenExpires: access.expiresAt,
           refreshToken: await signRefreshToken(user.id),
@@ -67,6 +77,7 @@ export const authOptions: NextAuthOptions = {
       if (session.user) {
         session.user.id = token.id;
         session.user.role = isRole(token.role) ? token.role : DEFAULT_ROLE;
+        session.user.permissions = token.permissions ?? [];
       }
       session.accessToken = token.accessToken;
       session.accessTokenExpires = token.accessTokenExpires;

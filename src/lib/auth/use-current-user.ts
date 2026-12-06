@@ -1,6 +1,7 @@
 "use client";
 
 import { useSession } from "next-auth/react";
+import { can, type Permission } from "./permissions";
 import { hasRole, type Role } from "./roles";
 
 /**
@@ -20,5 +21,7 @@ export function useCurrentUser() {
     status,
     isAuthenticated: status === "authenticated",
     hasRole: (allowed?: readonly Role[]) => hasRole(user?.role, allowed),
+    /** For showing/hiding UI only — the server re-checks every action. */
+    can: (permission: Permission) => can(user?.permissions, permission),
   };
 }

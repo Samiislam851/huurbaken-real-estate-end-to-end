@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { defaultLocale, hasLocale, localeCookie, locales, type Locale } from "@/i18n/config";
-import { afterLoginPath, findProtectedRoute, isGuestOnlyRoute, safeCallbackUrl } from "@/lib/auth/access";
+import { findProtectedRoute, homePathFor, isGuestOnlyRoute, safeCallbackUrl } from "@/lib/auth/access";
+import { canAny } from "@/lib/auth/permissions";
 import { hasRole } from "@/lib/auth/roles";
 
 // Pick the best supported locale from an Accept-Language header,
@@ -40,9 +41,12 @@ async function guard(request: NextRequest, locale: Locale) {
     login.searchParams.set("callbackUrl", pathname + search);
     return NextResponse.redirect(login);
   }
-  if (rule && !hasRole(token?.role, rule.roles)) return redirectTo(`/${locale}`);
+  if (rule && (!hasRole(token?.role, rule.roles) || !canAny(token?.permissions, rule.permissions ?? []))) {
+    // Signed in but not allowed here: send them to their own start page.
+    return redirectTo(`/${locale}${homePathFor(token?.permissions)}`);
+  }
   // Keep ?callbackUrl= so a refresh of /login right after signing in still lands on the page that required login.
-  if (guestOnly && token) return redirectTo(safeCallbackUrl(request.nextUrl.searchParams.get("callbackUrl"), `/${locale}${afterLoginPath}`));
+  if (guestOnly && token) return redirectTo(safeCallbackUrl(request.nextUrl.searchParams.get("callbackUrl"), `/${locale}${homePathFor(token?.permissions)}`));
 }
 
 export async function proxy(request: NextRequest) {

@@ -3,9 +3,10 @@
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import type { Dictionary } from "@/i18n/dictionary-type";
 import { safeCallbackUrl } from "@/lib/auth/access";
+import { ADMIN_AREA, canAny } from "@/lib/auth/permissions";
 import { FormError, PasswordField, SubmitButton, TextField } from "./fields";
 
 interface LoginFormProps {
@@ -14,9 +15,11 @@ interface LoginFormProps {
   forgotHref: string;
   /** Where to go after signing in when the URL has no (safe) ?callbackUrl=. */
   defaultRedirect: string;
+  /** Same, for staff and admins (users who can open the admin area). */
+  staffRedirect: string;
 }
 
-const LoginForm = ({ t, registerHref, forgotHref, defaultRedirect }: LoginFormProps) => {
+const LoginForm = ({ t, registerHref, forgotHref, defaultRedirect, staffRedirect }: LoginFormProps) => {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,7 +42,8 @@ const LoginForm = ({ t, registerHref, forgotHref, defaultRedirect }: LoginFormPr
     if (result?.ok && !result.error) {
       // ?callbackUrl= is set by the proxy when a protected page sent the visitor here.
       const callbackUrl = new URLSearchParams(window.location.search).get("callbackUrl");
-      router.replace(safeCallbackUrl(callbackUrl, defaultRedirect));
+      const permissions = (await getSession())?.user.permissions;
+      router.replace(safeCallbackUrl(callbackUrl, canAny(permissions, ADMIN_AREA) ? staffRedirect : defaultRedirect));
       router.refresh();
       return;
     }

@@ -1,6 +1,7 @@
 import "server-only";
 import { hash, verify } from "@node-rs/argon2";
 import { Prisma } from "@/generated/prisma/client";
+import { isPermission, type Permission } from "@/lib/auth/permissions";
 import { isRole, type Role } from "@/lib/auth/roles";
 import type { RegisterInput } from "@/lib/auth/schemas";
 import { prisma } from "@/server/prisma";
@@ -13,13 +14,37 @@ export interface PublicUser {
   email: string;
   phone: string | null;
   role: Role;
+  /** Permission keys granted by the user's role (from the database). */
+  permissions: Permission[];
 }
 
-const select = { id: true, name: true, email: true, phone: true, isActive: true, role: { select: { key: true } } } as const;
+const select = {
+  id: true,
+  name: true,
+  email: true,
+  phone: true,
+  isActive: true,
+  role: { select: { key: true, permissions: { select: { permission: { select: { key: true } } } } } },
+} as const;
 
-const toPublic = (user: { id: string; name: string; email: string; phone: string | null; role: { key: string } }) =>
+type SelectedUser = {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  role: { key: string; permissions: { permission: { key: string } }[] };
+};
+
+const toPublic = (user: SelectedUser): PublicUser | null =>
   isRole(user.role.key)
-    ? { id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role.key }
+    ? {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        role: user.role.key,
+        permissions: user.role.permissions.map((rp) => rp.permission.key).filter(isPermission),
+      }
     : null;
 
 /** Returns the user when the email + password match and the account is active, otherwise null. */

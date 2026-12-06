@@ -1,16 +1,34 @@
+import { ADMIN_AREA, canAny, type Permission } from "./permissions";
 import type { Role } from "./roles";
 
 // Route-level access rules, enforced in src/proxy.ts. Paths are locale-free
 // ("/account" covers /en/account, /nl/account and everything below them).
-// `roles` omitted = any signed-in user. Add role-specific areas here once roles exist, e.g.
-//   { path: "/admin", roles: ["ADMIN"] },
-export const protectedRoutes: { path: string; roles?: readonly Role[] }[] = [{ path: "/account" }, { path: "/sell-your-property" }];
+// The first matching rule wins, so list more specific paths first.
+// `permissions` = the user needs at least one of them; omitted = any signed-in user.
+// This is the fast first check: admin pages and API routes re-check against the database.
+export interface RouteRule {
+  path: string;
+  roles?: readonly Role[];
+  permissions?: readonly Permission[];
+}
+
+export const protectedRoutes: RouteRule[] = [
+  { path: "/admin/users", permissions: ["user.manage"] },
+  { path: "/admin", permissions: ADMIN_AREA },
+  { path: "/account" },
+  { path: "/sell-your-property" },
+];
 
 // Signed-in users are sent to their account instead of seeing these.
 export const guestOnlyRoutes = ["/login", "/register"];
 
 // Where users land after signing in when no safe callback URL was given.
 export const afterLoginPath = "/account";
+export const adminPath = "/admin";
+
+/** Staff and admins start in the admin area, owners in their account. */
+export const homePathFor = (permissions: readonly string[] | null | undefined) =>
+  canAny(permissions, ADMIN_AREA) ? adminPath : afterLoginPath;
 
 const matches = (path: string, base: string) => path === base || path.startsWith(`${base}/`);
 

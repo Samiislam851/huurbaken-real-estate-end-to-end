@@ -7,6 +7,8 @@ import { FiClock, FiLogOut, FiMapPin, FiMenu, FiPhone, FiUser, FiX } from "react
 import { signOut } from "next-auth/react";
 import { accountHref, contact, loginHref, navLinks, socials } from "@/lib/site";
 import { useCurrentUser } from "@/lib/auth/use-current-user";
+import { adminPath } from "@/lib/auth/access";
+import { ADMIN_AREA, canAny } from "@/lib/auth/permissions";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionary-type";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -38,7 +40,11 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
     setOpen(false);
   };
   const localHref = (path: string) => localizePath(locale, path);
-  const { isAuthenticated } = useCurrentUser();
+  const { isAuthenticated, user } = useCurrentUser();
+  // Staff and admins get a link to the dashboard instead of the owner account page.
+  const isStaff = canAny(user?.permissions, ADMIN_AREA);
+  const accountLink = isStaff ? adminPath : accountHref;
+  const accountLabel = isStaff ? dict.dashboard : dict.account;
   const logOut = () => {
     closeMenuForLink();
     signOut({ callbackUrl: localHref("/") });
@@ -107,11 +113,11 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
             {isAuthenticated ? (
               <div className="flex items-center gap-2">
                 <Link
-                  href={localHref(accountHref)}
+                  href={localHref(accountLink)}
                   className="inline-flex items-center gap-2 whitespace-nowrap text-base xl:text-lg bg-brandLight hover:bg-brand text-white px-5 xl:px-6 py-2.5 rounded-md transition-colors"
                 >
                   <FiUser aria-hidden />
-                  {dict.account}
+                  {accountLabel}
                 </Link>
                 <button
                   type="button"
@@ -169,12 +175,12 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
               {isAuthenticated ? (
                 <>
                   <Link
-                    href={localHref(accountHref)}
+                    href={localHref(accountLink)}
                     onClick={closeMenuForLink}
                     className="flex items-center justify-center gap-2 text-lg bg-brandLight hover:bg-brand text-white px-7 py-2.5 rounded-md transition-colors"
                   >
                     <FiUser aria-hidden />
-                    {dict.account}
+                    {accountLabel}
                   </Link>
                   <button
                     type="button"

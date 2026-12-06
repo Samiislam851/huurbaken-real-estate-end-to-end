@@ -43,7 +43,8 @@ const AccountOverview = ({ t, logoutHref }: AccountOverviewProps) => {
       <h1 className="text-3xl md:text-5xl font-bold text-brandDark">
         {t.welcome} {user.name}
       </h1>
-      <p className="pt-3 text-gray-700">{t.intro}</p>
+      {/* The "your submitted properties" note only applies to owners, not admins. */}
+      {me.role !== "ADMIN" && <p className="pt-3 text-gray-700">{t.intro}</p>}
 
       <section className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
         <h2 className="text-xl font-semibold text-brandDark pb-4">{t.details}</h2>

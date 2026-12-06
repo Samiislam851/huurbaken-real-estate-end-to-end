@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowLeft, FiLock, FiMail, FiPhone } from "react-icons/fi";
+import FileDownloadButton from "@/components/admin/FileDownloadButton";
 import Forbidden from "@/components/admin/Forbidden";
 import { fmt, formatDate, formatMoney, initials } from "@/components/admin/format";
 import LeadManagePanel from "@/components/admin/LeadManagePanel";
@@ -85,6 +86,24 @@ async function LeadDetail({ params }: { params: Promise<{ id: string }> }) {
 
             <Card title={t.lead.message}>
               <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">{lead.message || <span className="text-slate-400">{t.lead.noMessage}</span>}</p>
+            </Card>
+
+            <Card title={t.lead.files}>
+              {lead.files.length === 0 ? (
+                <p className="text-sm text-slate-400">{t.lead.noFiles}</p>
+              ) : (
+                <ul className="divide-y divide-slate-100">
+                  {lead.files.map((file) => (
+                    <li key={file.id} className="flex items-center justify-between gap-3 py-2 text-sm">
+                      <span className="min-w-0 truncate">
+                        <span className="text-slate-500">{t.lead.fileCategories[file.category]} · </span>
+                        {file.fileName} <span className="text-slate-400">· {Math.ceil(file.sizeBytes / 1024)} KB</span>
+                      </span>
+                      <FileDownloadButton href={`/api/admin/leads/${lead.id}/files/${file.id}`} label={t.lead.download} failed={t.lead.downloadFailed} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </Card>
 
             <Card title={t.lead.notes} action={<span className="text-xs text-slate-400">{t.lead.notesHint}</span>}>

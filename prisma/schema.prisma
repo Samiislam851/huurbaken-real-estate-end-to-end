@@ -44,6 +44,12 @@ enum ConsentType {
   PRIVACY_POLICY
 }
 
+enum FileCategory {
+  PHOTO
+  DOCUMENT
+  OTHER
+}
+
 enum DeliveryStatus {
   PENDING
   SENT
@@ -113,6 +119,7 @@ model User {
   consents      Consent[]
   notes         LeadNote[]
   statusChanges LeadStatusChange[]
+  uploadedFiles LeadFile[]
 
   @@index([roleId, isActive])
   @@map("users")
@@ -173,6 +180,7 @@ model Lead {
   notes         LeadNote[]
   statusChanges LeadStatusChange[]
   notifications Notification[]
+  files         LeadFile[]
 
   @@index([propertyId, submittedAt])
   @@index([status, submittedAt])
@@ -248,4 +256,27 @@ model Notification {
   @@index([leadId])
   @@index([status, createdAt])
   @@map("notifications")
+}
+
+/// A photo or file attached to a lead (form step 4). The bytes live in object storage
+/// (src/server/storage.ts); deleting the row does not delete the object — the service does both.
+model LeadFile {
+  id           String       @id @default(cuid())
+  lead         Lead         @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  leadId       String
+  uploadedBy   User         @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  uploadedById String
+  category     FileCategory
+  /// Random, owner-scoped object key: uploads/{ownerId}/{category}/{uuid}. Never the file name.
+  storageKey   String       @unique
+  /// Cleaned original name, for display and downloads only.
+  fileName     String
+  /// Checked on the server (declared type + first bytes).
+  contentType  String
+  sizeBytes    Int
+  createdAt    DateTime     @default(now())
+
+  @@index([leadId, category])
+  @@index([uploadedById])
+  @@map("lead_files")
 }

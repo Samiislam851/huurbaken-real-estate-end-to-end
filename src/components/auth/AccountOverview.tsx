@@ -1,21 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { signOut } from "next-auth/react";
 import type { Dictionary } from "@/i18n/dictionary-type";
 import { apiFetch } from "@/lib/auth/api-client";
+import { can } from "@/lib/auth/permissions";
 import { useCurrentUser } from "@/lib/auth/use-current-user";
 
-type Me = { name: string; email: string; role: string };
+type Me = { name: string; email: string; role: string; permissions: string[] };
 
 interface AccountOverviewProps {
   t: Dictionary["accountPage"];
   /** Where to go after logging out. */
   logoutHref: string;
+  /** The owner's "My properties" page. */
+  propertiesHref: string;
 }
 
 // Body of the protected account page. The proxy already guarantees a signed-in visitor.
-const AccountOverview = ({ t, logoutHref }: AccountOverviewProps) => {
+const AccountOverview = ({ t, logoutHref, propertiesHref }: AccountOverviewProps) => {
   const { user, status } = useCurrentUser();
   // Account details come from the API with the access token (refreshed automatically when needed).
   const [me, setMe] = useState<Me | null>(null);
@@ -45,6 +49,11 @@ const AccountOverview = ({ t, logoutHref }: AccountOverviewProps) => {
       </h1>
       {/* The "your submitted properties" note only applies to owners, not admins. */}
       {me.role !== "ADMIN" && <p className="pt-3 text-gray-700">{t.intro}</p>}
+      {can(me.permissions, "lead.read.own") && (
+        <Link href={propertiesHref} className="btn mt-6 bg-brandDark hover:bg-brand text-white border-none">
+          {t.myProperties}
+        </Link>
+      )}
 
       <section className="mt-10 rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
         <h2 className="text-xl font-semibold text-brandDark pb-4">{t.details}</h2>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AccountOverview from "@/components/auth/AccountOverview";
 import PageHeader from "@/components/layout/PageHeader/PageHeader";
 import { localizePath } from "@/i18n/config";
+import { myPropertiesHref } from "@/lib/site";
 import { getDictionary, getLocale } from "@/server/i18n";
 
 // Protected by the proxy (src/lib/auth/access.ts): signed-out visitors are sent to the login page.
@@ -18,7 +19,7 @@ export default async function AccountPage() {
     <div className="font-Saira">
       <PageHeader eyebrow={t.eyebrow} title={t.details} />
       <div className="px-5 md:px-16 py-16 md:py-20 max-w-3xl mx-auto">
-        <AccountOverview t={t} logoutHref={localizePath(locale, "/")} />
+        <AccountOverview t={t} logoutHref={localizePath(locale, "/")} propertiesHref={localizePath(locale, myPropertiesHref)} />
       </div>
     </div>
   );

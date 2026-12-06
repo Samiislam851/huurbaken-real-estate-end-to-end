@@ -81,6 +81,7 @@ export async function getLead(actor: Actor, id: string) {
       notes: { orderBy: { createdAt: "desc" }, include: { author: { select: { name: true } } } },
       statusChanges: { orderBy: { createdAt: "desc" }, include: { changedBy: { select: { name: true } } } },
       consents: { select: { type: true, policyVersion: true, givenAt: true, withdrawnAt: true } },
+      files: { orderBy: [{ category: "asc" }, { createdAt: "asc" }], select: { id: true, category: true, fileName: true, sizeBytes: true, storageKey: true } },
     },
   });
 }

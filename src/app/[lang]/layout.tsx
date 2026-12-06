@@ -26,8 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
     description: dict.meta.description,
     metadataBase: new URL(siteUrl),
     alternates: alternatesFor(locale, "/"),
+    // Files live in /public. See the "Brand identity" section of the README.
     icons: {
-      icon: { url: "/assets/images/logo.svg", type: "image/svg+xml" },
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+        { url: "/favicon.ico", sizes: "any" },
+      ],
+      apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
     },
   };
 }

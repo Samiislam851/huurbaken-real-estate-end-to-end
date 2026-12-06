@@ -12,10 +12,10 @@ const config = {
         Saira: ["var(--font-saira)"],
       },
       colors: {
-        primaryDonkeyBrown: "#B98E75",
-        primaryDark: "#252531",
-        secondaryDarkGray: "#343438",
-        secondaryAshGray: "#D5D2DA",
+        brand: "#2355A0", // main blue (top bar, headings, accents)
+        brandLight: "#4EADF2", // buttons, icons on dark backgrounds
+        brandDark: "#102C57", // dark sections and footer
+        brandPale: "#EEF4FB", // light section backgrounds
       },
     },
   },

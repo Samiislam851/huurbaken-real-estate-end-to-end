@@ -1,94 +1,127 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import "./Navbar.css";
+import { useState } from "react";
 import Link from "next/link";
-import CallAnytime from "@/components/layout/CallAnytime/CallAnytime";
-import { navLinks } from "@/lib/site";
+import { FaFacebook, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
+import { FiClock, FiMapPin, FiMenu, FiPhone, FiX } from "react-icons/fi";
+import { contact, loginHref, navLinks, socials } from "@/lib/site";
 
-interface NavbarProps {
-  /** Rendered inside the hero background, below the bar (the Banner on the homepage). */
-  children?: ReactNode;
-}
+const socialLinks = [
+  { label: "Facebook", href: socials.facebook, Icon: FaFacebook },
+  { label: "Twitter", href: socials.twitter, Icon: FaTwitter },
+  { label: "YouTube", href: socials.youtube, Icon: FaYoutube },
+  { label: "LinkedIn", href: socials.linkedin, Icon: FaLinkedin },
+];
 
-const Navbar = ({ children }: NavbarProps) => {
+const Navbar = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <>
-      <div
-        style={{ backgroundImage: `url('/assets/images/banner-header.jpeg')` }}
-        className="relative bg-transparent bg-cover md:bg-cover bg-center bg-no-repeat"
-      >
-        <div className="custom-bg-for-linear-grad ">
-          <div className="navbar bg-primaryDark  md:bg-opacity-50 p-0  text-white  relative z-10">
-            <div className="navbar-start h-full ">
-              <Link href="/" className="flex gap-2 w-fit p-3 px-5 bg-primaryDark justify-center md:ms-10 items-center">
-                <div className="h-auto basis-1/2 ">
-                  <img className="h-[40px]  w-[40px] float-end" src="/assets/images/logo.svg" alt="" />
-                </div>
-                <span className="basis-1/2 font-semibold text-3xl">Huurbaken</span>
-              </Link>
-            </div>
+    <header className="relative z-50 shadow-md">
+      {/* Top info bar */}
+      <div className="bg-brand text-white text-sm">
+        <div className="max-w-[1600px] mx-auto px-5 md:px-16 py-2.5 flex items-center justify-between gap-4">
+          <ul className="flex items-center gap-x-6 gap-y-1 flex-wrap">
+            <li className="hidden md:flex items-center gap-2">
+              <FiMapPin aria-hidden className="shrink-0" />
+              {contact.address}
+            </li>
+            <li>
+              <a href={`tel:${contact.phoneHref}`} className="flex items-center gap-2 hover:text-brandLight">
+                <FiPhone aria-hidden className="shrink-0" />
+                {contact.phone}
+              </a>
+            </li>
+            <li className="hidden sm:flex items-center gap-2">
+              <FiClock aria-hidden className="shrink-0" />
+              {contact.hours}
+            </li>
+          </ul>
+          <ul className="flex items-center gap-4">
+            {socialLinks.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a href={href} aria-label={label} className="block hover:text-brandLight transition-colors">
+                  <Icon size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
-            <div className="navbar-center hidden lg:flex me-0 md:me-12">
-              {/* On large */}
-              <ul className="menu menu-horizontal px-1">
-                {navLinks.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-              <div className="sm:hidden md:block">
-                <CallAnytime />
-              </div>
-            </div>
+      {/* Main bar */}
+      <div className="bg-white">
+        <div className="max-w-[1600px] mx-auto px-5 md:px-16 py-3 md:py-4 flex items-center justify-between gap-6">
+          <Link href="/#top" className="flex items-center gap-2 md:gap-3 shrink-0" onClick={() => setOpen(false)}>
+            <img className="h-10 w-10 md:h-12 md:w-12" src="/assets/images/logo.svg" alt="" />
+            <span className="text-brand font-extrabold uppercase text-2xl md:text-3xl leading-none tracking-wide">
+              Huurbaken
+            </span>
+          </Link>
 
-            <div className="lg:hidden navbar-end">
-              <div className="me-2">
-                <CallAnytime />
-              </div>
-              <div className="dropdown relative">
-                <button
-                  type="button"
-                  aria-label="Toggle menu"
-                  aria-expanded={open}
-                  onClick={() => setOpen(!open)}
-                  className="btn btn-ghost lg:hidden"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
-                    <path d="M3.57031 12H21.5703" stroke="white" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M3.57031 6H21.5703" stroke="white" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M3.57031 18H21.5703" stroke="white" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/*..................... Drop down on small devices...................  */}
-          <div
-            id="hiddenNav"
-            className={`text-white w-[100vw] z-0 floating-bg p-4 pt-20 lg:hidden absolute top-[0%] ${
-              open ? "translate-y-[0px]" : "translate-y-[-600px]"
-            } transition-all duration-[1s] delay-0 ease-in-out text-right`}
-          >
-            <ul className="w-[50vw] md:w-[30vw] float-right menu  menu-vertical ">
+          <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
+            <ul className="flex items-center gap-8">
               {navLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} onClick={() => setOpen(false)}>
+                  <Link href={link.href} className="text-lg text-gray-800 hover:text-brand transition-colors">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+            <Link
+              href={loginHref}
+              className="text-lg bg-brandLight hover:bg-brand text-white px-7 py-2.5 rounded-md transition-colors"
+            >
+              Login
+            </Link>
+          </nav>
 
-          {children}
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(!open)}
+            className="lg:hidden p-2 -me-2 text-brand"
+          >
+            {open ? <FiX size={28} /> : <FiMenu size={28} />}
+          </button>
         </div>
+
+        {/* Mobile / tablet menu */}
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className={`lg:hidden overflow-hidden transition-[max-height] duration-300 ease-in-out ${
+            open ? "max-h-[500px]" : "max-h-0"
+          }`}
+        >
+          <ul className="px-5 md:px-16 pb-5 flex flex-col border-t border-gray-100">
+            {navLinks.map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-3 text-lg text-gray-800 hover:text-brand border-b border-gray-100"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li className="pt-4">
+              <Link
+                href={loginHref}
+                onClick={() => setOpen(false)}
+                className="block text-center text-lg bg-brandLight hover:bg-brand text-white px-7 py-2.5 rounded-md transition-colors"
+              >
+                Login
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </div>
-    </>
+    </header>
   );
 };
 

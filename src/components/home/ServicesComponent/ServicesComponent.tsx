@@ -16,7 +16,7 @@ interface ServicesComponentProps {
 
 const ServicesComponent = ({ data, index }: ServicesComponentProps) => {
   return (
-    <div className=" border border-primaryDonkeyBrown p-6 hover:rounded-lg md:hover:scale-105 hover:shadow-lg transition-all duration-500 ease-in-out ">
+    <div className=" border border-brand p-6 hover:rounded-lg md:hover:scale-105 hover:shadow-lg transition-all duration-500 ease-in-out ">
       <div className="flex items-start  justify-between">
         <div className="w-[20%] md:w-[50%]">
           <img className="w-full" src={data.image} alt="" />

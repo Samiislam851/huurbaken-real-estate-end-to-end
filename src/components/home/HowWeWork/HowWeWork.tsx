@@ -28,7 +28,7 @@ const steps: WorkingStep[] = [
 
 const HowWeWork = () => {
   return (
-    <div id="how-it-works" className="scroll-mt-10 bg-secondaryDarkGray text-white py-10">
+    <div id="how-it-works" className="scroll-mt-10 bg-brandDark text-white py-10">
       <div className="px-5 md:px-16   max-w-[1600px] mx-auto">
         <div className="flex justify-center">
           <div className="basis-[30%] md:basis-1/2">

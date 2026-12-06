@@ -4,7 +4,6 @@ import { Saira_Semi_Condensed } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar/Navbar";
 import Footer from "@/components/layout/Footer/Footer";
-import Banner from "@/components/home/Banner/Banner";
 
 const saira = Saira_Semi_Condensed({
   subsets: ["latin"],
@@ -31,9 +30,7 @@ export default function RootLayout({
     <html lang="en" data-theme="light" data-scroll-behavior="smooth" className={saira.variable}>
       <body>
         <div id="top" className="font-Saira">
-          <Navbar>
-            <Banner />
-          </Navbar>
+          <Navbar />
           {children}
           <Footer />
         </div>

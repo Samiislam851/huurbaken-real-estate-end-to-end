@@ -39,7 +39,7 @@ const VideoNFeedBack = () => {
         <PlayPromoButton />
 
         <div className="absolute scale-75 md:scale-125 z-[1000] bottom-[-170px] md:hover:right-48 md:hover:bottom-[-40px] md:bottom-[-70px]  w-60 md:w-96 h-auto right-2 md:right-40 bg-white rounded-lg transition-all ease-in-out duration-500 shadow-md   hover:shadow-2xl py-8 text-center">
-          <h2 className="text-xl font-semibold text-gray-800 pb-2 border-b border-primaryDonkeyBrown">
+          <h2 className="text-xl font-semibold text-gray-800 pb-2 border-b border-brand">
             What Clients Say
           </h2>
 

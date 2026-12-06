@@ -4,7 +4,19 @@ export const contact = {
   phoneHref: "+493012345678",
   email: "info@huurbaken.com",
   hours: "Mon–Fri, 9:00–17:00",
+  address: "Friedrichstraße 100, Berlin",
 };
+
+// Placeholder social profiles — replace "#" with the real URLs.
+export const socials = {
+  facebook: "#",
+  twitter: "#",
+  youtube: "#",
+  linkedin: "#",
+};
+
+// Owner login. The page does not exist yet.
+export const loginHref = "/login";
 
 // Primary call to action. Points at the contact section until the
 // /sell-your-property inquiry form exists.

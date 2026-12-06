@@ -23,8 +23,8 @@ const LatestWork = ({ data, i }: LatestWorkProps) => {
         >
           <div className="absolute -left-5 md:-left-16 bottom-20 z-10">
             {/* for absolute side tab */}
-            <div className="bg-primaryDark text-center shadow-xl rounded p-4">
-              <h3 className="text-primaryDonkeyBrown text-lg font-medium">{data.title}</h3>
+            <div className="bg-brandDark text-center shadow-xl rounded p-4">
+              <h3 className="text-brand text-lg font-medium">{data.title}</h3>
               <h4 className="text-white">{data.subtitle}</h4>
             </div>
           </div>
@@ -44,8 +44,8 @@ const LatestWork = ({ data, i }: LatestWorkProps) => {
       >
         <div className="absolute -right-5 md:-right-16 top-20 z-10">
           {/* for absolute side tab */}
-          <div className="bg-primaryDark text-center shadow-xl rounded p-4">
-            <h3 className="text-primaryDonkeyBrown text-lg font-medium">{data.title}</h3>
+          <div className="bg-brandDark text-center shadow-xl rounded p-4">
+            <h3 className="text-brand text-lg font-medium">{data.title}</h3>
             <h4 className="text-white">{data.subtitle}</h4>
           </div>
         </div>

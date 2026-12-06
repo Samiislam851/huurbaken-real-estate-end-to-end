@@ -46,7 +46,7 @@ const CountUpWorks = () => {
   const image2 = <img src="/assets/images/house2.png" alt="" />;
 
   return (
-    <div className="bg-primaryDonkeyBrown flex flex-col md:flex-row items-center  md:justify-around relative py-20 zi-1">
+    <div className="bg-brand flex flex-col md:flex-row items-center  md:justify-around relative py-20 zi-1">
       <div className=" zi-2 w-[150px] opacity-40 md:translate-y-[-60px]  top-0 left-60">{image2}</div>
       <div className=" zi-2 w-[150px] opacity-40 md:translate-y-[60px]">{image}</div>
 

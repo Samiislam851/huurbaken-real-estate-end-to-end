@@ -7,7 +7,7 @@ const points = [
 
 const AboutOurCompany = () => {
   return (
-    <div id="about" className="scroll-mt-10 bg-secondaryAshGray bg-opacity-40">
+    <div id="about" className="scroll-mt-10 bg-brandPale">
       <div className="flex flex-col md:flex-row gap-5 justify-center items-center py-20 px-5 md:px-16 w-full  max-w-[1600px] mx-auto">
         <div className="basis-1/2 w-full">
           <img

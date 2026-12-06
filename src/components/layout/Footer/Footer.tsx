@@ -6,7 +6,7 @@ const propertyTypes = ["Rented houses", "Rented apartments", "Residential buildi
 
 const Footer = () => {
   return (
-    <footer className="  bg-secondaryDarkGray pb-5 pt-10 md:pt-20 text-white">
+    <footer className="  bg-brandDark pb-5 pt-10 md:pt-20 text-white">
       <div className="grid md:grid-cols-4 grid-cols-1  mx-auto  px-5 md:px-16 gap-10   max-w-[1600px]">
         <div>
           <div className="flex justify-start pb-5">

@@ -37,7 +37,7 @@ const LoginForm = ({ t, registerHref, forgotHref, defaultRedirect, staffRedirect
       email: form.get("email"),
       password: form.get("password"),
       redirect: false,
-    });
+    }).catch(() => null); // a thrown signIn() must not leave the form stuck on "Signing in…"
 
     if (result?.ok && !result.error) {
       // ?callbackUrl= is set by the proxy when a protected page sent the visitor here.

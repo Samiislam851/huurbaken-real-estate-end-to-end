@@ -325,8 +325,8 @@ const en = {
       generic: "Something went wrong. Please try again.",
     },
     login: {
-      meta: { title: "Owner login — Huurbaken", description: "Sign in to your Huurbaken owner account." },
-      title: "Owner login",
+      meta: { title: "User login — Huurbaken", description: "Sign in to your Huurbaken owner account." },
+      title: "Login",
       subtitle: "Please enter your details",
       email: "Email address",
       emailPlaceholder: "name@example.com",

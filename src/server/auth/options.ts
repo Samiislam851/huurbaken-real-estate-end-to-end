@@ -1,13 +1,28 @@
 import "server-only";
 import type { NextAuthOptions } from "next-auth";
+import type { JWT } from "next-auth/jwt";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { DEFAULT_ROLE, isRole } from "@/lib/auth/roles";
 import { loginSchema } from "@/lib/auth/schemas";
-import { verifyCredentials } from "./user-store";
+import { REFRESH_TOKEN_TTL, signAccessToken, signRefreshToken, verifyRefreshToken } from "./tokens";
+import { findActiveUser, verifyCredentials } from "./user-store";
+
+// Renew a little before the access token actually expires, so it never expires mid-request.
+const EXPIRY_MARGIN_MS = 10_000;
+
+/** Uses the refresh token to issue a new access token. Re-reads the user, so blocks and role changes apply. */
+async function refreshAccessToken(token: JWT): Promise<JWT> {
+  const userId = token.refreshToken ? await verifyRefreshToken(token.refreshToken) : null;
+  const user = userId ? await findActiveUser(userId) : null;
+  if (!user) return { ...token, accessToken: undefined, accessTokenExpires: 0, error: "RefreshTokenError" };
+
+  const access = await signAccessToken(user);
+  return { ...token, role: user.role, accessToken: access.token, accessTokenExpires: access.expiresAt, error: undefined };
+}
 
 export const authOptions: NextAuthOptions = {
-  // Signed, encrypted JWT in an HttpOnly cookie — no session table needed.
-  session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 7 },
+  // Encrypted JWT in an HttpOnly cookie. It also carries the refresh token, which browser JS can't read.
+  session: { strategy: "jwt", maxAge: REFRESH_TOKEN_TTL },
   secret: process.env.NEXTAUTH_SECRET,
   providers: [
     CredentialsProvider({
@@ -26,20 +41,36 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    // Copy id + role into the token at sign-in; they travel in the cookie from then on.
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
+      // Sign-in: issue the access + refresh token pair.
       if (user) {
-        token.id = user.id;
-        token.role = user.role;
+        const access = await signAccessToken(user);
+        return {
+          ...token,
+          id: user.id,
+          role: user.role,
+          accessToken: access.token,
+          accessTokenExpires: access.expiresAt,
+          refreshToken: await signRefreshToken(user.id),
+          error: undefined,
+        };
       }
-      return token;
+
+      // The client forces a refresh after an API call returned 401 (see src/lib/auth/api-client.ts).
+      const forced = trigger === "update" && (session as { forceRefresh?: boolean } | undefined)?.forceRefresh === true;
+      if (!forced && token.accessToken && Date.now() < token.accessTokenExpires - EXPIRY_MARGIN_MS) return token;
+
+      return refreshAccessToken(token);
     },
-    // Expose them to useSession() / getServerSession().
+    // What useSession() / getServerSession() see. The refresh token is deliberately NOT exposed.
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id;
         session.user.role = isRole(token.role) ? token.role : DEFAULT_ROLE;
       }
+      session.accessToken = token.accessToken;
+      session.accessTokenExpires = token.accessTokenExpires;
+      session.error = token.error;
       return session;
     },
   },

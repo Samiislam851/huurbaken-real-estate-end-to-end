@@ -30,7 +30,9 @@ async function guard(request: NextRequest, locale: Locale) {
   const guestOnly = isGuestOnlyRoute(path);
   if (!rule && !guestOnly) return;
 
-  const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
+  const jwt = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
+  // A session whose refresh token failed counts as signed out.
+  const token = jwt && !jwt.error ? jwt : null;
   const redirectTo = (target: string) => NextResponse.redirect(new URL(target, request.url));
 
   if (rule && !token) {

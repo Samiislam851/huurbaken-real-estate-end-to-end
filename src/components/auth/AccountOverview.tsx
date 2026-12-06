@@ -1,8 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
 import type { Dictionary } from "@/i18n/dictionary-type";
+import { apiFetch } from "@/lib/auth/api-client";
 import { useCurrentUser } from "@/lib/auth/use-current-user";
+
+type Me = { name: string; email: string; role: string };
 
 interface AccountOverviewProps {
   t: Dictionary["accountPage"];
@@ -13,15 +17,25 @@ interface AccountOverviewProps {
 // Body of the protected account page. The proxy already guarantees a signed-in visitor.
 const AccountOverview = ({ t, logoutHref }: AccountOverviewProps) => {
   const { user, status } = useCurrentUser();
+  // Account details come from the API with the access token (refreshed automatically when needed).
+  const [me, setMe] = useState<Me | null>(null);
 
-  if (status === "loading" || !user) {
+  useEffect(() => {
+    if (status !== "authenticated") return;
+    apiFetch("/api/auth/me")
+      .then((res) => (res.ok ? (res.json() as Promise<Me>) : null))
+      .then(setMe)
+      .catch(() => setMe(null));
+  }, [status]);
+
+  if (status === "loading" || !user || !me) {
     return <div className="h-64 animate-pulse rounded-2xl bg-brandPale" aria-busy="true" />;
   }
 
   const rows = [
-    [t.name, user.name],
-    [t.email, user.email],
-    [t.role, user.role],
+    [t.name, me.name],
+    [t.email, me.email],
+    [t.role, me.role],
   ];
 
   return (

@@ -10,8 +10,11 @@ import { hasRole, type Role } from "./roles";
  * `status` is "loading" until the session has been fetched.
  */
 export function useCurrentUser() {
-  const { data, status } = useSession();
-  const user = data?.user ?? null;
+  const session = useSession();
+  // A session whose refresh token failed is about to be signed out: treat it as signed out now.
+  const expired = session.data?.error === "RefreshTokenError";
+  const status = expired ? "unauthenticated" : session.status;
+  const user = expired ? null : (session.data?.user ?? null);
   return {
     user,
     status,

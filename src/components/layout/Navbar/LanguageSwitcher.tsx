@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localeCookie, localeLabels, locales, switchLocalePath, type Locale } from "@/i18n/config";
@@ -15,9 +16,18 @@ function rememberLocale(locale: Locale) {
 
 // EN | NL toggle. Links to the same page in the other language and
 // remembers the choice in a cookie that the proxy reads on later visits.
-const LanguageSwitcher = ({ locale, label }: LanguageSwitcherProps) => {
-  const pathname = usePathname();
+// usePathname() must sit inside <Suspense> (Cache Components): on routes with dynamic params such
+// as /account/properties/[id] the path isn't known while prerendering. Until it is, the toggle
+// links to each language's homepage.
+const LanguageSwitcher = (props: LanguageSwitcherProps) => (
+  <Suspense fallback={<Toggle {...props} pathname={null} />}>
+    <CurrentPageToggle {...props} />
+  </Suspense>
+);
 
+const CurrentPageToggle = (props: LanguageSwitcherProps) => <Toggle {...props} pathname={usePathname()} />;
+
+const Toggle = ({ locale, label, pathname }: LanguageSwitcherProps & { pathname: string | null }) => {
   return (
     <nav aria-label={label}>
       <ul className="flex items-center rounded-full bg-white/15 p-0.5 text-xs font-semibold">
@@ -26,7 +36,7 @@ const LanguageSwitcher = ({ locale, label }: LanguageSwitcherProps) => {
           return (
             <li key={l}>
               <Link
-                href={switchLocalePath(pathname, l)}
+                href={pathname ? switchLocalePath(pathname, l) : `/${l}`}
                 hrefLang={l}
                 lang={l}
                 aria-current={active ? "true" : undefined}

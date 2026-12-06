@@ -2,6 +2,7 @@ import "server-only";
 import type { NextAuthOptions } from "next-auth";
 import type { JWT } from "next-auth/jwt";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { safeCallbackUrl } from "@/lib/auth/access";
 import { DEFAULT_ROLE, isRole } from "@/lib/auth/roles";
 import { loginSchema } from "@/lib/auth/schemas";
 import { REFRESH_TOKEN_TTL, signAccessToken, signRefreshToken, verifyRefreshToken } from "./tokens";
@@ -50,6 +51,13 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
+    // Sign-out (and any other next-auth redirect) returns a RELATIVE path, so the browser stays on
+    // the host it is on. The default prefixes NEXTAUTH_URL, which sent users from the live site
+    // (or a LAN/preview URL) to http://localhost:3000. Other sites are never allowed (open redirect).
+    async redirect({ url, baseUrl }) {
+      const path = url.startsWith(baseUrl) ? url.slice(baseUrl.length) || "/" : url;
+      return safeCallbackUrl(path, "/");
+    },
     async jwt({ token, user, trigger, session }) {
       // Sign-in: issue the access + refresh token pair.
       if (user) {

@@ -38,6 +38,7 @@ area where staff review and manage every lead.
    - [Colors](#colors)
    - [Typography](#typography)
 4. [Screenshots](#screenshots)
+   - [Staff view: role-based access](#staff-view-role-based-access-in-action)
 5. [Features](#features)
 6. [Workflows](#workflows)
    - [Property owner journey](#1-property-owner-journey)
@@ -147,6 +148,15 @@ It is self-hosted by `next/font` (no request to Google at runtime) and loaded in
 | Lead detail: manage, assign, files | Users & roles |
 |---|---|
 | ![Lead detail with status, assignee, owner, files and notes](docs/screenshots/admin-lead-detail.png) | ![User management and role/permission matrix](docs/screenshots/admin-users-roles.png) |
+
+### Staff view: role-based access in action
+
+![Staff member's lead list showing only the lead assigned to them](docs/screenshots/staff-assigned-leads.png)
+
+The same admin area, signed in as **Staff**. Two things change automatically, based on permissions:
+
+- **Only assigned leads are visible.** Staff have `lead.read.assigned` instead of `lead.read.all`, so every list, count, search and detail page is filtered to the leads assigned to them. This filter runs on the server, not in the UI.
+- **No *Users & roles* menu.** Managing accounts needs `user.manage`, which only administrators have. Opening `/admin/users` directly is blocked too.
 
 ## Features
 

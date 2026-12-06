@@ -103,6 +103,16 @@ const nl: Dictionary = {
     email: "E-mail",
     hours: "Openingstijden",
   },
+  chat: {
+    title: "Chat met ons",
+    intro: "Vragen over de verkoop van uw verhuurde woning? Stuur ons een bericht.",
+    placeholder: "Typ een bericht…",
+    send: "Versturen",
+    open: "Chat openen",
+    close: "Chat sluiten",
+    error: "Uw bericht kon niet worden verstuurd. Probeer het opnieuw.",
+    underConstruction: "Bedankt voor uw bericht. Onze chatassistent is momenteel in ontwikkeling en binnenkort beschikbaar. Neem in de tussentijd telefonisch of per e-mail contact met ons op — ons team helpt u graag verder.",
+  },
   footer: {
     tagline: "Huurbaken koopt verhuurd woningvastgoed rechtstreeks van de eigenaar — met de huurders en hun huurcontracten erin.",
     navigation: "Navigatie",

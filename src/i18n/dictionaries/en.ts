@@ -100,6 +100,16 @@ const en = {
     email: "Email",
     hours: "Office Hours",
   },
+  chat: {
+    title: "Chat with us",
+    intro: "Questions about selling your rented property? Send us a message.",
+    placeholder: "Type a message…",
+    send: "Send",
+    open: "Open chat",
+    close: "Close chat",
+    error: "Your message could not be sent. Please try again.",
+    underConstruction: "Thank you for your message. Our chat assistant is currently under construction and will be available soon. In the meantime, please contact us by phone or email — our team will be happy to help you.",
+  },
   footer: {
     tagline: "Huurbaken buys rented residential property directly from its owners — with the tenants and their leases in place.",
     navigation: "Navigation",

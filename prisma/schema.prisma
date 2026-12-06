@@ -1,5 +1,5 @@
-// Prisma schema — https://pris.ly/d/prisma-schema
-// Connection URLs live in prisma.config.ts (CLI) and src/lib/prisma.ts (runtime).
+// Huurbaken database — normalised model from section 7 of
+// huurbaken-user-journey-and-system-map.md. Connection URLs live in prisma.config.ts.
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +10,242 @@ datasource db {
   provider = "postgresql"
 }
 
-// Models go here.
+// ── Fixed value lists (stable, so enums rather than lookup tables) ──────────
+
+enum PropertyType {
+  HOUSE
+  APARTMENT
+  BUILDING
+  PORTFOLIO
+}
+
+enum RentalStatus {
+  OCCUPIED
+  PARTIALLY_OCCUPIED
+  VACANT
+  UNKNOWN
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  UNDER_REVIEW
+  QUALIFIED
+  NOT_QUALIFIED
+  CLOSED
+}
+
+enum Locale {
+  en
+  nl
+}
+
+enum ConsentType {
+  PRIVACY_POLICY
+}
+
+enum DeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+// ── Access control (RBAC) ───────────────────────────────────────────────────
+
+/// Roles are data, not code: adding a role is a new row (see prisma/seed.ts).
+model Role {
+  id          String           @id @default(cuid())
+  /// "OWNER", "STAFF", "ADMIN"
+  key         String           @unique
+  name        String
+  /// Exactly one role has this set: the role every new registration gets.
+  isDefault   Boolean          @default(false)
+  users       User[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+/// Access checks use permission keys (e.g. "lead.read.own"), not role names.
+model Permission {
+  id          String           @id @default(cuid())
+  key         String           @unique
+  description String?
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  roleId       String
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  permissionId String
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+// ── People ──────────────────────────────────────────────────────────────────
+
+/// Owners and staff in one table, told apart by role. One role per user.
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  /// Stored lower-cased.
+  email        String    @unique
+  /// Optional at sign-up; the app requires it before a property submission.
+  phone        String?
+  /// Argon2id hash — never the password itself.
+  passwordHash String
+  role         Role      @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  roleId       String
+  /// Lets an admin block an account; checked on every protected operation.
+  isActive     Boolean   @default(true)
+  locale       Locale    @default(en)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  properties    Property[]
+  assignedLeads Lead[]             @relation("LeadAssignee")
+  consents      Consent[]
+  notes         LeadNote[]
+  statusChanges LeadStatusChange[]
+
+  @@index([roleId, isActive])
+  @@map("users")
+}
+
+// ── What the owner owns ─────────────────────────────────────────────────────
+
+/// The physical property, stored once per owner and address; every submission of it is a Lead.
+model Property {
+  id          String       @id @default(cuid())
+  owner       User         @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  ownerId     String
+  type        PropertyType
+  /// Street and house number, normalised (trimmed, single spaces).
+  addressLine String
+  postalCode  String
+  city        String
+  /// ISO 3166-1 alpha-2.
+  country     String       @default("DE")
+  unitCount   Int?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  leads Lead[]
+
+  /// A resubmission of the same address reuses the property.
+  @@unique([ownerId, country, postalCode, addressLine])
+  @@map("properties")
+}
+
+// ── One submission of a property ────────────────────────────────────────────
+
+/// Only what can differ per submission. The owner is reached through Property.
+model Lead {
+  id         String   @id @default(cuid())
+  /// Human-friendly, e.g. "HB-2026-00042"; shown to the owner.
+  reference  String   @unique
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Restrict)
+  propertyId String
+
+  rentalStatus   RentalStatus
+  tenantCount    Int?
+  estimatedValue Decimal?     @db.Decimal(14, 2)
+  askingPrice    Decimal?     @db.Decimal(14, 2)
+  message        String?
+  language       Locale
+
+  /// Deliberate duplicate of the latest LeadStatusChange, kept for fast filtering.
+  /// Change it only in a transaction that also inserts the LeadStatusChange row.
+  status       LeadStatus @default(NEW)
+  assignedTo   User?      @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  assignedToId String?
+
+  submittedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  consents      Consent[]
+  notes         LeadNote[]
+  statusChanges LeadStatusChange[]
+  notifications Notification[]
+
+  @@index([propertyId, submittedAt])
+  @@index([status, submittedAt])
+  @@index([assignedToId, status])
+  @@map("leads")
+}
+
+// ── Consent, notes, history, email ──────────────────────────────────────────
+
+/// Consent is its own event: versioned, and it can be withdrawn.
+model Consent {
+  id            String      @id @default(cuid())
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String
+  /// Set when the consent was given in the submission form.
+  lead          Lead?       @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  leadId        String?
+  type          ConsentType
+  /// Date shown on the privacy page, e.g. "2026-12-06".
+  policyVersion String
+  givenAt       DateTime    @default(now())
+  withdrawnAt   DateTime?
+
+  /// One privacy consent per submission.
+  @@unique([leadId, type])
+  @@index([userId, type])
+  @@map("consents")
+}
+
+model LeadNote {
+  id        String   @id @default(cuid())
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  leadId    String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  authorId  String
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([leadId, createdAt])
+  @@index([authorId])
+  @@map("lead_notes")
+}
+
+/// Audit trail: who changed a lead's status, from what, to what, and when.
+model LeadStatusChange {
+  id          String      @id @default(cuid())
+  lead        Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  leadId      String
+  changedBy   User        @relation(fields: [changedById], references: [id], onDelete: Restrict)
+  changedById String
+  fromStatus  LeadStatus?
+  toStatus    LeadStatus
+  createdAt   DateTime    @default(now())
+
+  @@index([leadId, createdAt])
+  @@index([changedById])
+  @@map("lead_status_changes")
+}
+
+/// Internal email per lead. Several attempts possible; a failure never loses the lead.
+model Notification {
+  id        String         @id @default(cuid())
+  lead      Lead           @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  leadId    String
+  /// Internal inbox, from LEAD_NOTIFICATION_EMAIL.
+  recipient String
+  status    DeliveryStatus @default(PENDING)
+  attempts  Int            @default(0)
+  lastError String?
+  sentAt    DateTime?
+  createdAt DateTime       @default(now())
+
+  @@index([leadId])
+  @@index([status, createdAt])
+  @@map("notifications")
+}

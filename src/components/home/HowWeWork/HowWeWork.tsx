@@ -1,32 +1,18 @@
 import ArrowLineRight from "@/components/ui/decorations/ArrowLineRight";
-import HowWeWorkChildrenComponent, {
-  type WorkingStep,
-} from "@/components/home/HowWeWorkChildrenComponent/HowWeWorkChildrenComponent";
+import HowWeWorkChildrenComponent from "@/components/home/HowWeWorkChildrenComponent/HowWeWorkChildrenComponent";
+import { getDictionary } from "@/i18n/server";
 
-const steps: WorkingStep[] = [
-  {
-    image: "/assets/images/visit-project.png",
-    title: "List Your Property",
-    description: "Create your free account, then add the property type, address and rental situation to your profile.",
-  },
-  {
-    image: "/assets/images/planningDesign.png",
-    title: "We Review It",
-    description: "Our team assesses the details and contacts you to discuss any questions.",
-  },
-  {
-    image: "/assets/images/project-sketch.png",
-    title: "Receive An Offer",
-    description: "You get a clear, non-binding offer and decide in your own time.",
-  },
-  {
-    image: "/assets/images/startworking.png",
-    title: "Sign At The Notary",
-    description: "Once you accept, we arrange the notary appointment and the transfer.",
-  },
+// Same order as `howItWorks.steps` in the dictionaries.
+const images = [
+  "/assets/images/visit-project.png",
+  "/assets/images/planningDesign.png",
+  "/assets/images/project-sketch.png",
+  "/assets/images/startworking.png",
 ];
 
-const HowWeWork = () => {
+const HowWeWork = async () => {
+  const t = (await getDictionary()).howItWorks;
+
   return (
     <div id="how-it-works" className="scroll-mt-10 bg-brandDark text-white py-10">
       <div className="px-5 md:px-16   max-w-[1600px] mx-auto">
@@ -40,19 +26,19 @@ const HowWeWork = () => {
           <div className="basis-[70%] md:basis-1/2 bottom-10   px-5 lg:px-16   max-w-[1600px] mx-auto">
             <div className="flex gap-2">
               <img src="/assets/images/icons/two-bars.svg" className="w-[60px]" alt="" />
-              <h3 className="text-xl md:text-3xl my-2 font-semibold z-10">How It Works</h3>
+              <h3 className="text-xl md:text-3xl my-2 font-semibold z-10">{t.eyebrow}</h3>
             </div>
             <h2 className="text-2xl md:text-4xl lg:text-5xl md:py-5 font-medium md:font-bold">
-              Four Steps From <br />
-              Inquiry To Sale
+              {t.titleLine1} <br />
+              {t.titleLine2}
             </h2>
           </div>
         </div>
 
         <div className="relative pt-16">
           <div className="grid grid-cols-2 gap-y-10 md:grid-cols-4 z-[100]">
-            {steps.map((data, i) => (
-              <HowWeWorkChildrenComponent key={i} i={i + 1} data={data} />
+            {t.steps.map((step, i) => (
+              <HowWeWorkChildrenComponent key={i} i={i + 1} data={{ ...step, image: images[i] }} />
             ))}
           </div>
         </div>

@@ -1,10 +1,14 @@
 import ScrollToTopButton from "./ScrollToTopButton";
 import Link from "next/link";
 import { contact, navLinks } from "@/lib/site";
+import { localizePath } from "@/i18n/config";
+import { getDictionary, getLocale } from "@/i18n/server";
 
-const propertyTypes = ["Rented houses", "Rented apartments", "Residential buildings", "Property portfolios"];
+const Footer = async () => {
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
+  const t = dict.footer;
 
-const Footer = () => {
   return (
     <footer className="  bg-brandDark pb-5 pt-10 md:pt-20 text-white">
       <div className="grid md:grid-cols-4 grid-cols-1  mx-auto  px-5 md:px-16 gap-10   max-w-[1600px]">
@@ -17,28 +21,25 @@ const Footer = () => {
               <span className="basis-1/2 font-semibold text-5xl">Huurbaken</span>
             </div>
           </div>
-          <p className="py-2">
-            Huurbaken buys rented residential property directly from its owners — with the tenants and their leases in
-            place.
-          </p>
+          <p className="py-2">{t.tagline}</p>
         </div>
 
         <div>
-          <h3 className="text-2xl">Navigation</h3>
+          <h3 className="text-2xl">{t.navigation}</h3>
           <ul className="my-2">
             {navLinks.map((link) => (
-              <li className="flex gap-2 my-3" key={link.label}>
+              <li className="flex gap-2 my-3" key={link.key}>
                 <img src="/assets/images/icons/circlePoint.svg" className="w-[20px]" alt="" />
-                <Link href={link.href}>{link.label}</Link>
+                <Link href={localizePath(locale, link.href)}>{dict.nav.links[link.key]}</Link>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-2xl">What We Buy</h3>
+          <h3 className="text-2xl">{t.whatWeBuy}</h3>
           <ul className="my-2">
-            {propertyTypes.map((type) => (
+            {t.propertyTypes.map((type) => (
               <li className="flex gap-2 my-3" key={type}>
                 <img src="/assets/images/icons/circlePoint.svg" className="w-[20px]" alt="" /> <p>{type}</p>
               </li>
@@ -47,7 +48,7 @@ const Footer = () => {
         </div>
 
         <div>
-          <h3 className="text-2xl">Contact</h3>
+          <h3 className="text-2xl">{t.contact}</h3>
           <ul className="my-2">
             <li className="my-3">
               <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>
@@ -55,15 +56,15 @@ const Footer = () => {
             <li className="my-3">
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </li>
-            <li className="my-3">{contact.hours}</li>
+            <li className="my-3">{dict.contact.hours}</li>
           </ul>
         </div>
       </div>
 
       <div className="w-full relative border-t mt-10 border-t-gray-700">
-        <ScrollToTopButton />
+        <ScrollToTopButton label={t.backToTop} />
       </div>
-      <p className="text-center py-10 text-white">© 2026 Huurbaken. All rights reserved.</p>
+      <p className="text-center py-10 text-white">© 2026 Huurbaken. {t.rights}</p>
     </footer>
   );
 };

@@ -3,7 +3,7 @@ export const contact = {
   phone: "+49 30 1234 5678",
   phoneHref: "+493012345678",
   email: "info@huurbaken.com",
-  hours: "Mon–Fri, 9:00–17:00",
+  // Office hours are translated: see `contact.hours` in src/i18n/dictionaries.
   address: "Friedrichstraße 100, Berlin",
 };
 
@@ -15,6 +15,8 @@ export const socials = {
   linkedin: "#",
 };
 
+// Paths are locale-free; prefix them with `localizePath()` from src/i18n/config.
+
 // Owner login. The page does not exist yet.
 export const loginHref = "/login";
 
@@ -23,10 +25,11 @@ export const loginHref = "/login";
 export const primaryCtaHref = "/#contact";
 
 // Homepage anchors for now; switch to real routes as the pages are added.
+// Labels live in the dictionaries under `nav.links.<key>`.
 export const navLinks = [
-  { label: "Home", href: "/#top" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "What we buy", href: "/#what-we-buy" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
-];
+  { key: "home", href: "/#top" },
+  { key: "howItWorks", href: "/#how-it-works" },
+  { key: "whatWeBuy", href: "/#what-we-buy" },
+  { key: "about", href: "/#about" },
+  { key: "contact", href: "/#contact" },
+] as const;

@@ -102,13 +102,5 @@
   color: var(--Secondary-ash-gray, #D5D2DA);
 }
 
-/* Smooth in-page scrolling for the section links (#how-it-works, #contact, ...). */
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
+/* Smooth scrolling is handled by Lenis (components/layout/SmoothScroll).
+   Don't set CSS scroll-behavior: smooth — it fights Lenis's animation. */

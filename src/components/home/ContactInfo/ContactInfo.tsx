@@ -1,18 +1,21 @@
 import PrimaryButton from "@/components/ui/buttons/PrimaryButton";
 import { contact } from "@/lib/site";
+import { getDictionary } from "@/i18n/server";
 
-const ContactInfo = () => {
+const ContactInfo = async () => {
+  const dict = await getDictionary();
+  const t = dict.contactSection;
+
   return (
     <div id="contact" className="scroll-mt-10 border-t-brand border-t-2 pt-2 mt-24">
       <div className="px-5 md:px-16 pt-16 max-w-[1600px] mx-auto text-center">
-        <h2 className="text-2xl md:text-5xl font-medium md:font-bold">Own a rented property?</h2>
+        <h2 className="text-2xl md:text-5xl font-medium md:font-bold">{t.title}</h2>
         <p className="pt-4 pb-8 md:w-1/2 mx-auto">
-          Tell us about it. Call or email us with the property type, location and rental situation, and we will get back
-          to you to discuss it — without obligation.
+          {t.body}
         </p>
-        <a href={`mailto:${contact.email}?subject=Property%20inquiry`} className="inline-block">
+        <a href={`mailto:${contact.email}?subject=${encodeURIComponent(t.emailSubject)}`} className="inline-block">
           <PrimaryButton>
-            <span className="uppercase">Discuss your property</span>
+            <span className="uppercase">{dict.cta.discuss}</span>
           </PrimaryButton>
         </a>
       </div>
@@ -21,7 +24,7 @@ const ContactInfo = () => {
         <div className=" p-5 md:p-20">
           <div className="flex flex-col items-start justify-center gap-2 text-start w-fit mx-auto">
             <img src="/assets/images/icons/two-bars.svg" alt="" />
-            <h3 className="text-brand md:text-2xl">Phone</h3>
+            <h3 className="text-brand md:text-2xl">{t.phone}</h3>
             <a href={`tel:${contact.phoneHref}`} className="md:text-2xl">
               {contact.phone}
             </a>
@@ -30,7 +33,7 @@ const ContactInfo = () => {
         <div className="md:border-x-2 md:border-x-brand p-5 md:p-20">
           <div className="flex flex-col items-start justify-center gap-2 text-start w-fit mx-auto">
             <img src="/assets/images/icons/two-bars.svg" alt="" />
-            <h3 className="text-brand md:text-2xl">Email</h3>
+            <h3 className="text-brand md:text-2xl">{t.email}</h3>
             <a href={`mailto:${contact.email}`} className="md:text-2xl">
               {contact.email}
             </a>
@@ -39,8 +42,8 @@ const ContactInfo = () => {
         <div className=" p-5 md:p-20">
           <div className="flex flex-col items-start justify-center gap-2 text-start w-fit mx-auto">
             <img src="/assets/images/icons/two-bars.svg" alt="" />
-            <h3 className="text-brand md:text-2xl">Office Hours</h3>
-            <p className="md:text-2xl">{contact.hours}</p>
+            <h3 className="text-brand md:text-2xl">{t.hours}</h3>
+            <p className="md:text-2xl">{dict.contact.hours}</p>
           </div>
         </div>
       </div>

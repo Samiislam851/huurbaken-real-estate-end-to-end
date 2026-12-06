@@ -1,8 +1,14 @@
 import Link from "next/link";
 import PrimaryButton from "@/components/ui/buttons/PrimaryButton";
 import { primaryCtaHref } from "@/lib/site";
+import { localizePath } from "@/i18n/config";
+import { getDictionary, getLocale } from "@/i18n/server";
 
-const Banner = () => {
+const Banner = async () => {
+  const locale = await getLocale();
+  const dict = await getDictionary(locale);
+  const t = dict.banner;
+
   return (
     <section
       style={{ backgroundImage: `url('/assets/images/banner-header.jpeg')` }}
@@ -15,23 +21,22 @@ const Banner = () => {
               <div className="border-brandLight appear-animation border-2 w-14 md:w-20 h-0"></div>
             </div>
 
-            <div className="text-2xl md:text-4xl  md:font-semibold appear-animation ">For property owners</div>
+            <div className="text-2xl md:text-4xl  md:font-semibold appear-animation ">{t.eyebrow}</div>
           </div>
           <div className="py-5">
             <h1 className="md:font-bold text-3xl md:text-5xl flex flex-col gap-2">
-              <span className="pb-3 md:pb-5 appear-animation1">WE BUY RENTED</span>
-              <span className="appear-animation1">RESIDENTIAL PROPERTY</span>
+              <span className="pb-3 md:pb-5 appear-animation1">{t.titleLine1}</span>
+              <span className="appear-animation1">{t.titleLine2}</span>
             </h1>
           </div>
           <p className="md:w-1/2  w-3/4 pt-3 pb-8 appear-animation1-2">
-            Selling a house, apartment or building with tenants in it? Huurbaken buys directly from owners — tenancies
-            stay in place, there is no agent in between, and you deal with one buyer from first contact to the notary.
+            {t.body}
           </p>
 
           <span className="appear-animation">
-            <Link href={primaryCtaHref} className="inline-block">
+            <Link href={localizePath(locale, primaryCtaHref)} className="inline-block">
               <PrimaryButton>
-                <span className="uppercase">Discuss your property</span>
+                <span className="uppercase">{dict.cta.discuss}</span>
               </PrimaryButton>
             </Link>
           </span>

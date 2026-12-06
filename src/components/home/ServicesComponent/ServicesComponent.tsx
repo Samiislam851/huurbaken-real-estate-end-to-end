@@ -1,6 +1,5 @@
 import Link from "next/link";
 import PrimaryButton from "@/components/ui/buttons/PrimaryButton";
-import { primaryCtaHref } from "@/lib/site";
 import "./ServicesComponents.css";
 
 export interface Service {
@@ -12,9 +11,11 @@ export interface Service {
 interface ServicesComponentProps {
   data: Service;
   index: number;
+  ctaHref: string;
+  ctaLabel: string;
 }
 
-const ServicesComponent = ({ data, index }: ServicesComponentProps) => {
+const ServicesComponent = ({ data, index, ctaHref, ctaLabel }: ServicesComponentProps) => {
   return (
     <div className=" border border-brand p-6 hover:rounded-lg md:hover:scale-105 hover:shadow-lg transition-all duration-500 ease-in-out ">
       <div className="flex items-start  justify-between">
@@ -26,8 +27,8 @@ const ServicesComponent = ({ data, index }: ServicesComponentProps) => {
 
       <h3 className="text-3xl font-medium md:text-5xl md:font-bold py-2">{data.title}</h3>
       <p className=" py-2">{data.description}</p>
-      <Link href={primaryCtaHref} className="inline-block">
-        <PrimaryButton>Check suitability</PrimaryButton>
+      <Link href={ctaHref} className="inline-block">
+        <PrimaryButton>{ctaLabel}</PrimaryButton>
       </Link>
     </div>
   );

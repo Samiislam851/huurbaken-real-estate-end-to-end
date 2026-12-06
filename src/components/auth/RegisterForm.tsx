@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import type { Dictionary } from "@/i18n/dictionary-type";
+import { safeCallbackUrl } from "@/lib/auth/access";
 import { FormError, PasswordField, SubmitButton, TextField } from "./fields";
 
 interface RegisterFormProps {
@@ -44,7 +45,7 @@ const RegisterForm = ({ t, loginHref, privacyHref, afterRegisterHref }: Register
       const result = await signIn("credentials", { email: form.email, password: form.password, redirect: false });
       if (!result?.ok || result.error) throw new Error(result?.error ?? "sign-in failed");
 
-      router.replace(afterRegisterHref);
+      router.replace(safeCallbackUrl(new URLSearchParams(window.location.search).get("callbackUrl"), afterRegisterHref));
       router.refresh();
     } catch {
       setError(t.errors.generic);

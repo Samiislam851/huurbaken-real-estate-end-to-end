@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -21,6 +21,8 @@ const LoginForm = ({ t, registerHref, forgotHref, defaultRedirect }: LoginFormPr
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const l = t.login;
+  // The proxy adds ?callbackUrl= when a protected page sent the visitor here (false during server render).
+  const redirected = useSyncExternalStore(() => () => {}, () => new URLSearchParams(window.location.search).has("callbackUrl"), () => false);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -53,6 +55,7 @@ const LoginForm = ({ t, registerHref, forgotHref, defaultRedirect }: LoginFormPr
           <h1 className="text-3xl font-semibold text-gray-900">{l.title}</h1>
           <p className="pt-1 text-gray-500">{l.subtitle}</p>
         </div>
+        {redirected && <p role="status" className="mt-6 rounded-lg bg-brandPale px-4 py-3 text-center text-sm text-brandDark">{l.loginFirst}</p>}
 
         <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-5">
           <TextField
@@ -90,7 +93,7 @@ const LoginForm = ({ t, registerHref, forgotHref, defaultRedirect }: LoginFormPr
 
       <p className="mx-auto mt-6 w-fit rounded-full bg-white/80 px-4 py-2 text-center text-gray-700 backdrop-blur">
         {l.newHere}{" "}
-        <Link href={registerHref} className="font-medium text-gray-900 underline underline-offset-4 hover:text-brand">
+        <Link href={registerHref} onClick={(e) => { e.preventDefault(); router.push(registerHref + window.location.search); }} className="font-medium text-gray-900 underline underline-offset-4 hover:text-brand">
           {l.createAccount}
         </Link>
       </p>

@@ -13,7 +13,7 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 
 // Every public, indexable page (locale-free). Add new pages here so they reach the sitemap.
-export const publicPages = ["/", "/faq", "/privacy"] as const;
+export const publicPages = ["/", "/eligibility", "/faq", "/privacy"] as const;
 
 /** Canonical URL plus en / nl / x-default alternates for a locale-free path. */
 export const alternatesFor = (locale: Locale, path: string): Metadata["alternates"] => ({

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { defaultLocale, hasLocale, localeCookie, locales, type Locale } from "@/i18n/config";
-import { afterLoginPath, findProtectedRoute, isGuestOnlyRoute } from "@/lib/auth/access";
+import { afterLoginPath, findProtectedRoute, isGuestOnlyRoute, safeCallbackUrl } from "@/lib/auth/access";
 import { hasRole } from "@/lib/auth/roles";
 
 // Pick the best supported locale from an Accept-Language header,
@@ -41,7 +41,8 @@ async function guard(request: NextRequest, locale: Locale) {
     return NextResponse.redirect(login);
   }
   if (rule && !hasRole(token?.role, rule.roles)) return redirectTo(`/${locale}`);
-  if (guestOnly && token) return redirectTo(`/${locale}${afterLoginPath}`);
+  // Keep ?callbackUrl= so a refresh of /login right after signing in still lands on the page that required login.
+  if (guestOnly && token) return redirectTo(safeCallbackUrl(request.nextUrl.searchParams.get("callbackUrl"), `/${locale}${afterLoginPath}`));
 }
 
 export async function proxy(request: NextRequest) {

@@ -22,6 +22,9 @@ export const loginHref = "/login";
 export const registerHref = "/register";
 // Signed-in owner area (protected by the proxy, see src/lib/auth/access.ts).
 export const accountHref = "/account";
+// Public eligibility check, and the (login-required) property submission form.
+export const eligibilityHref = "/eligibility";
+export const sellHref = "/sell-your-property";
 
 // Primary call to action. Points at the contact section until the
 // /sell-your-property inquiry form exists.

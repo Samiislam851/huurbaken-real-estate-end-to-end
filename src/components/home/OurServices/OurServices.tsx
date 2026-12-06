@@ -2,7 +2,7 @@ import ArrowLineLeft from "@/components/ui/decorations/ArrowLineLeft";
 import ServicesComponent from "@/components/home/ServicesComponent/ServicesComponent";
 import { localizePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/server/i18n";
-import { primaryCtaHref } from "@/lib/site";
+import { eligibilityHref } from "@/lib/site";
 
 // Same order as `whatWeBuy.items` in the dictionaries.
 const images = ["/assets/images/house.png", "/assets/images/interior.png", "/assets/images/homedecor.png"];
@@ -11,7 +11,8 @@ const OurServices = async () => {
   const locale = await getLocale();
   const dict = await getDictionary(locale);
   const t = dict.whatWeBuy;
-  const ctaHref = localizePath(locale, primaryCtaHref);
+  // "Check mine" opens the eligibility check with the card's property type preselected (same order as t.items).
+  const ctaHrefs = ["house", "apartment", "building-or-portfolio"].map((type) => `${localizePath(locale, eligibilityHref)}?type=${type}`);
 
   return (
     <div id="what-we-buy" className="scroll-mt-16 px-5 md:px-16   max-w-[1600px] mx-auto">
@@ -39,7 +40,7 @@ const OurServices = async () => {
                 key={index}
                 data={{ ...item, image: images[index] }}
                 index={index + 1}
-                ctaHref={ctaHref}
+                ctaHref={ctaHrefs[index]}
                 ctaLabel={dict.cta.checkSuitability}
               />
             ))}

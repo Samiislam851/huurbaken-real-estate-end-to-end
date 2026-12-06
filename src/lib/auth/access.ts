@@ -4,7 +4,7 @@ import type { Role } from "./roles";
 // ("/account" covers /en/account, /nl/account and everything below them).
 // `roles` omitted = any signed-in user. Add role-specific areas here once roles exist, e.g.
 //   { path: "/admin", roles: ["ADMIN"] },
-export const protectedRoutes: { path: string; roles?: readonly Role[] }[] = [{ path: "/account" }];
+export const protectedRoutes: { path: string; roles?: readonly Role[] }[] = [{ path: "/account" }, { path: "/sell-your-property" }];
 
 // Signed-in users are sent to their account instead of seeing these.
 export const guestOnlyRoutes = ["/login", "/register"];

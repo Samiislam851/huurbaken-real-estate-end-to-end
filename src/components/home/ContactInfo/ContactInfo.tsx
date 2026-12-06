@@ -13,9 +13,9 @@ const ContactInfo = async () => {
         <p className="pt-4 pb-8 md:w-1/2 mx-auto">
           {t.body}
         </p>
-        <a href={`mailto:${contact.email}?subject=${encodeURIComponent(t.emailSubject)}`} className="inline-block">
+        <a href={`tel:${contact.phoneHref}`} className="inline-block">
           <PrimaryButton>
-            <span className="uppercase">{dict.cta.discuss}</span>
+            <span className="uppercase">{dict.cta.callUs}</span>
           </PrimaryButton>
         </a>
       </div>

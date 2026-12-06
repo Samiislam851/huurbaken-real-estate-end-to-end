@@ -1,6 +1,6 @@
 import { FiCheckCircle } from "react-icons/fi";
 import MagneticCtaButton from "@/components/ui/buttons/MagneticCtaButton";
-import { primaryCtaHref } from "@/lib/site";
+import { eligibilityHref } from "@/lib/site";
 import { localizePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/server/i18n";
 
@@ -34,7 +34,7 @@ const Banner = async () => {
           </p>
 
           <div className="appear-animation">
-            <MagneticCtaButton href={localizePath(locale, primaryCtaHref)}>{dict.cta.discuss}</MagneticCtaButton>
+            <MagneticCtaButton href={localizePath(locale, eligibilityHref)}>{dict.cta.assess}</MagneticCtaButton>
           </div>
 
           <ul className="appear-animation1-2 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 pt-10">

@@ -6,8 +6,8 @@ import HowWeWorkChildrenComponent, {
 const steps: WorkingStep[] = [
   {
     image: "/assets/images/visit-project.png",
-    title: "Share Your Property",
-    description: "Tell us the property type, address and rental situation. No account needed.",
+    title: "List Your Property",
+    description: "Create your free account, then add the property type, address and rental situation to your profile.",
   },
   {
     image: "/assets/images/planningDesign.png",

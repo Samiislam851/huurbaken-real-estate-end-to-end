@@ -28,9 +28,9 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" className={saira.variable}>
+    <html lang="en" data-theme="light" data-scroll-behavior="smooth" className={saira.variable}>
       <body>
-        <div className="font-Saira">
+        <div id="top" className="font-Saira">
           <Navbar>
             <Banner />
           </Navbar>

@@ -12,7 +12,7 @@ export const primaryCtaHref = "/#contact";
 
 // Homepage anchors for now; switch to real routes as the pages are added.
 export const navLinks = [
-  { label: "Home", href: "/" },
+  { label: "Home", href: "/#top" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "What we buy", href: "/#what-we-buy" },
   { label: "About", href: "/#about" },

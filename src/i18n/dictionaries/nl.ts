@@ -13,6 +13,7 @@ const nl: Dictionary = {
       howItWorks: "Zo werkt het",
       whatWeBuy: "Wat wij kopen",
       about: "Over ons",
+      faq: "FAQ",
       contact: "Contact",
     },
     login: "Inloggen",
@@ -34,6 +35,7 @@ const nl: Dictionary = {
     titleLine1: "WIJ KOPEN VERHUURD",
     titleLine2: "WONINGVASTGOED",
     body: "Wilt u een woning, appartement of gebouw verkopen waarin huurders wonen? Huurbaken koopt rechtstreeks van eigenaren — de huurovereenkomsten blijven gewoon doorlopen, er zit geen makelaar tussen en u heeft van het eerste contact tot aan de notaris één koper als aanspreekpunt.",
+    trust: ["Huurders en huurcontracten blijven", "Nooit openbaar te koop gezet", "Eén directe koper, geen makelaar"],
   },
   whatWeBuy: {
     eyebrow: "Wat Wij Kopen",
@@ -83,7 +85,7 @@ const nl: Dictionary = {
     titleLine1: "Een eenvoudige verkoop",
     titleLine2: "van verhuurd vastgoed",
     body: "Verhuurd vastgoed is op de vrije markt vaak lastig te verkopen. Wij zijn juist in deze woningen gespecialiseerd: bewoonde woningen zijn voor ons geen complicatie, maar precies wat we zoeken.",
-    imageAlt: "Woningvastgoed",
+    imageAlt: "Historische bakstenen herenhuizen aan een gracht",
     points: [
       "Verkopen met de huurders erin — bestaande huurcontracten lopen ongewijzigd door",
       "Eén directe koper: geen makelaar, geen bezichtigingen voor uw huurders",
@@ -107,6 +109,246 @@ const nl: Dictionary = {
     propertyTypes: ["Verhuurde woningen", "Verhuurde appartementen", "Woongebouwen", "Vastgoedportefeuilles"],
     rights: "Alle rechten voorbehouden.",
     backToTop: "Terug naar boven",
+    privacy: "Privacyverklaring",
+  },
+  comparison: {
+    eyebrow: "Direct vs. Vrije Markt",
+    titleLine1: "Waarom aan ons verkopen",
+    titleLine2: "in plaats van openbaar?",
+    intro:
+      "Een verhuurde woning verkoopt u anders dan een lege. Zo verhoudt een directe verkoop aan Huurbaken zich tot het openbaar aanbieden van uw woning op de vrije markt.",
+    colTopic: "Onderwerp",
+    colDirect: "Verkopen aan Huurbaken",
+    colMarket: "Openbaar te koop zetten",
+    rows: [
+      {
+        topic: "Uw huurders",
+        direct: "Blijven gewoon wonen. Wij kopen met de bestaande huurcontracten en hebben hoogstens één bezoek nodig, in overleg met u.",
+        market: "Krijgen te maken met herhaalde bezichtigingen, en veel particuliere kopers zoeken juist een lege woning om zelf te bewonen.",
+      },
+      {
+        topic: "Privacy",
+        direct: "Vertrouwelijk beoordeeld. Uw woning verschijnt nooit op een woningportaal.",
+        market: "Foto's, adres en vraagprijs zijn zichtbaar voor huurders, buren en iedereen die zoekt.",
+      },
+      {
+        topic: "Met wie u te maken heeft",
+        direct: "Eén koper, van het eerste gesprek tot aan de notaris.",
+        market: "Makelaars, veel geïnteresseerden, hun banken en hun adviseurs.",
+      },
+      {
+        topic: "Zekerheid",
+        direct: "Een helder bod dat u kunt aannemen of afwijzen voordat er iets bindend is.",
+        market: "Heronderhandelingen over de prijs en kopers die afhaken als financiering of keuring tegenvalt.",
+      },
+      {
+        topic: "Moeite voor u",
+        direct: "U deelt de belangrijkste gegevens één keer; documenten vragen we pas op als ze nodig zijn.",
+        market: "Een verkoopbrochure maken, reacties beantwoorden en bezichtigingen rond de huurders plannen.",
+      },
+    ],
+  },
+  legal: {
+    eyebrow: "Verkopen In Duitsland",
+    titleLine1: "De juridische punten die tellen",
+    titleLine2: "bij verhuurd vastgoed",
+    intro:
+      "De verkoop van een verhuurde woning in Duitsland volgt duidelijke regels. Dit zijn de punten waar eigenaren ons het vaakst naar vragen.",
+    points: [
+      {
+        law: "§ 566 BGB",
+        title: "Kauf bricht nicht Miete",
+        body: "Koop breekt geen huur. De koper neemt elk bestaand huurcontract over op dezelfde voorwaarden, inclusief de borg van de huurder (§ 566a BGB). Uw huurders behouden hun rechten en hun woning.",
+      },
+      {
+        law: "§ 311b BGB",
+        title: "Elke verkoop gaat via een notaris",
+        body: "Een koopovereenkomst voor vastgoed is alleen geldig als notariële akte. De notaris is onpartijdig, leest de akte aan beide partijen voor en regelt de stappen tot aan de overdracht.",
+      },
+      {
+        law: "§ 577 BGB",
+        title: "Het voorkooprecht van de huurder",
+        body: "Is een appartement na de start van de huur gesplitst in appartementsrechten, dan mag die huurder het bij de eerste verkoop op dezelfde voorwaarden kopen. Dit controleren wij meteen aan het begin.",
+      },
+      {
+        law: "Grundbuch",
+        title: "Eigendom gaat over in het kadaster",
+        body: "De eigendom gaat over zodra de koper in het Duitse kadaster (Grundbuch) staat. Een voormerking beschermt de koper in de tussentijd, en de koopsom wordt betaald zodra de notaris bevestigt dat aan alle voorwaarden is voldaan.",
+      },
+    ],
+    disclaimer: "Algemene informatie, geen juridisch advies. Bespreek uw eigen situatie met een notaris of advocaat.",
+  },
+  faqPage: {
+    meta: {
+      title: "Veelgestelde vragen — Huurbaken",
+      description:
+        "Antwoorden voor eigenaren die verhuurd vastgoed in Duitsland verkopen: huurders en huurcontracten, de notaris, kosten, accounts en hoe Huurbaken met uw gegevens omgaat.",
+    },
+    eyebrow: "Veelgestelde vragen",
+    title: "Vragen van vastgoedeigenaren",
+    intro:
+      "Duidelijke antwoorden over het verkopen van een verhuurde woning aan Huurbaken, de rechten van uw huurders en wat er met uw gegevens gebeurt.",
+    groups: [
+      {
+        title: "Verkopen aan Huurbaken",
+        items: [
+          {
+            question: "Wat voor vastgoed koopt Huurbaken?",
+            answer:
+              "Verhuurd woningvastgoed in Duitsland: woningen, losse appartementen, complete woongebouwen en portefeuilles — volledig verhuurd, deels verhuurd of met enkele leegstaande eenheden.",
+          },
+          {
+            question: "Zit ik ergens aan vast als ik de gegevens van mijn woning deel?",
+            answer:
+              "Nee. Gegevens delen en een bod ontvangen is gratis en vrijblijvend. Een verkoop wordt pas bindend als beide partijen de koopakte bij de notaris ondertekenen.",
+          },
+          {
+            question: "Moet de woning eerst gerenoveerd worden?",
+            answer:
+              "Nee. Wij bekijken woningen in elke staat, ook oudere gebouwen die onderhoud of energiebesparende maatregelen nodig hebben. De staat van de woning verwerken we gewoon in het bod.",
+          },
+          {
+            question: "Wie betaalt de notariskosten en de overdrachtsbelasting?",
+            answer:
+              "Als koper betaalt Huurbaken de notaris- en kadasterkosten en de overdrachtsbelasting (Grunderwerbsteuer), zoals in Duitsland gebruikelijk is. Er komt geen makelaar aan te pas, dus ook geen makelaarscourtage.",
+          },
+          {
+            question: "Ik woon in Nederland of elders in het buitenland. Kan ik toch aan u verkopen?",
+            answer:
+              "Ja. Wij werken in het Nederlands en Engels met eigenaren buiten Duitsland. Bij de notaris kan een tolk aanwezig zijn, en in veel gevallen kunt u zich laten vertegenwoordigen met een notariële volmacht.",
+          },
+        ],
+      },
+      {
+        title: "Huurders & de wet",
+        items: [
+          {
+            question: "Wat gebeurt er met mijn huurders als ik verkoop?",
+            answer:
+              "Voor hen verandert er niets. Volgens de Duitse wet (§ 566 BGB, Kauf bricht nicht Miete) neemt de koper elk huurcontract over op dezelfde voorwaarden, inclusief de borg. Huurders behouden hun contract, hun huur en hun rechten.",
+          },
+          {
+            question: "Heb ik toestemming van mijn huurders nodig om te verkopen?",
+            answer:
+              "Nee. U kunt verkopen zonder toestemming van uw huurders. Een eventueel bezoek plannen we vooraf met u, zodat het hen zo min mogelijk stoort, en na de overdracht horen de huurders wie hun nieuwe verhuurder is en waar zij de huur betalen.",
+          },
+          {
+            question: "Mag mijn huurder het appartement als eerste kopen?",
+            answer:
+              "Soms. Is het appartement na de start van de huur gesplitst in appartementsrechten, dan heeft de huurder bij de eerste verkoop een voorkooprecht (§ 577 BGB). Dit controleren we vroeg, zodat er geen verrassingen zijn.",
+          },
+        ],
+      },
+      {
+        title: "Uw account & uw gegevens",
+        items: [
+          {
+            question: "Heb ik een account nodig?",
+            answer:
+              "Voor het bekijken van de site en nagaan of uw woning past, heeft u geen account nodig. Om de gegevens van uw woning in te dienen, maakt u een gratis account aan met uw e-mailadres en een wachtwoord, zodat elke woning aan u gekoppeld is en u de status kunt volgen.",
+          },
+          {
+            question: "Wat gebeurt er met mijn gegevens?",
+            answer:
+              "Wij gebruiken uw gegevens alleen om uw woning te beoordelen en daarover contact met u op te nemen. Wij verkopen uw gegevens niet en gebruiken geen advertentietrackers. In onze privacyverklaring leest u wat we opslaan, waarom en hoe lang.",
+          },
+        ],
+      },
+    ],
+    ctaTitle: "Nog een vraag?",
+    ctaBody: "Bel of mail ons — we bespreken het graag met u.",
+    ctaButton: "Neem contact op",
+  },
+  privacyPage: {
+    meta: {
+      title: "Privacyverklaring — Huurbaken",
+      description:
+        "Hoe Huurbaken persoonsgegevens op deze website verzamelt, gebruikt en beschermt, en welke rechten u heeft onder de AVG.",
+    },
+    eyebrow: "Privacy",
+    title: "Privacyverklaring",
+    updated: "Laatst bijgewerkt: 6 december 2026",
+    intro:
+      "Deze verklaring legt uit welke persoonsgegevens Huurbaken verwerkt als u deze website gebruikt, waarom wij dat doen en welke rechten u heeft onder de Algemene Verordening Gegevensbescherming (AVG).",
+    sections: [
+      {
+        title: "1. Wie is verantwoordelijk",
+        body: [
+          "Huurbaken is de verwerkingsverantwoordelijke voor de persoonsgegevens die via deze website worden verwerkt. Voor privacyvragen bereikt u ons via het e-mailadres onderaan deze verklaring.",
+        ],
+        list: [],
+      },
+      {
+        title: "2. Wat wij verzamelen",
+        body: ["Wij verzamelen alleen wat nodig is voor het beschreven doel:"],
+        list: [
+          "Bezoek aan de website: technische gegevens die uw browser meestuurt, zoals IP-adres, datum en tijd, de opgevraagde pagina en het type browser, bewaard in serverlogs.",
+          "Taalkeuze: een cookie die onthoudt of u Engels of Nederlands heeft gekozen.",
+          "Geschiktheidscheck: uw antwoorden worden gebruikt om een uitkomst te tonen en niet aan uw identiteit gekoppeld opgeslagen.",
+          "Account: uw naam, e-mailadres, optioneel telefoonnummer en een veilig gehasht wachtwoord — nooit het wachtwoord zelf.",
+          "Aangemelde woningen: het type woning, het adres, de verhuursituatie, optionele prijsinformatie, uw bericht en het moment waarop u toestemming gaf.",
+          "Contact met ons: de inhoud van uw e-mail of de aantekeningen van uw telefoongesprek.",
+        ],
+      },
+      {
+        title: "3. Waarom wij ze gebruiken en op welke grondslag",
+        body: [],
+        list: [
+          "Om uw account aan te maken, uw woning te beoordelen en op uw verzoek een bod voor te bereiden — art. 6 lid 1 sub b AVG (maatregelen voorafgaand aan een overeenkomst).",
+          "Om de website veilig te houden, spam en misbruik te voorkomen en fouten op te lossen — art. 6 lid 1 sub f AVG (ons gerechtvaardigd belang bij een veilige, werkende dienst).",
+          "Om uw aangemelde woning te verwerken op basis van de toestemming die u in het formulier geeft — art. 6 lid 1 sub a AVG. U kunt uw toestemming altijd intrekken; dat doet niets af aan de verwerking daarvoor.",
+          "Om gegevens te bewaren die wij wettelijk moeten bewaren, bijvoorbeeld bij afgeronde aankopen — art. 6 lid 1 sub c AVG.",
+        ],
+      },
+      {
+        title: "4. Wie uw gegevens ontvangt",
+        body: [
+          "Alleen de medewerkers van Huurbaken die uw verzoek behandelen, kunnen uw gegevens inzien. Wij werken met hosting-, database- en e-maildienstverleners die gegevens in onze opdracht verwerken op basis van een verwerkersovereenkomst (art. 28 AVG). Wij verkopen uw gegevens niet en gebruiken geen advertentie- of trackingtools.",
+          "Verwerkt een dienstverlener gegevens buiten de Europese Economische Ruimte, dan gebeurt dat alleen met passende waarborgen, zoals de modelcontractbepalingen van de EU.",
+        ],
+        list: [],
+      },
+      {
+        title: "5. Hoe lang wij ze bewaren",
+        body: [],
+        list: [
+          "Serverlogs: maximaal 14 dagen.",
+          "Uw account: tot u ons vraagt het te verwijderen.",
+          "Aangemelde woningen die niet tot een aankoop leiden: uiterlijk twee jaar na ons laatste contact verwijderd.",
+          "Gegevens van afgeronde aankopen: zo lang als de fiscale en handelsrechtelijke wetgeving voorschrijft, meestal tot tien jaar.",
+        ],
+      },
+      {
+        title: "6. Cookies",
+        body: [
+          "Wij gebruiken alleen strikt noodzakelijke cookies: één die uw taalkeuze maximaal een jaar onthoudt en, zodra u inlogt, een sessiecookie die u ingelogd houdt. Wij gebruiken geen analytische of marketingcookies, dus een cookiebanner is niet nodig.",
+        ],
+        list: [],
+      },
+      {
+        title: "7. Uw rechten",
+        body: ["U heeft het recht om:"],
+        list: [
+          "de persoonsgegevens in te zien die wij over u hebben (art. 15 AVG);",
+          "onjuiste gegevens te laten corrigeren (art. 16 AVG);",
+          "uw gegevens te laten verwijderen (art. 17 AVG);",
+          "de verwerking te laten beperken (art. 18 AVG);",
+          "uw gegevens in een overdraagbaar formaat te ontvangen (art. 20 AVG);",
+          "bezwaar te maken tegen verwerking op basis van ons gerechtvaardigd belang (art. 21 AVG);",
+          "uw toestemming op elk moment in te trekken;",
+          "een klacht in te dienen bij een toezichthouder voor gegevensbescherming, bijvoorbeeld die in uw woonland, zoals de Autoriteit Persoonsgegevens in Nederland.",
+        ],
+      },
+      {
+        title: "8. Wijzigingen",
+        body: [
+          "Wij passen deze verklaring aan als onze website of de wet verandert. De datum bovenaan laat zien wanneer ze voor het laatst is herzien.",
+        ],
+        list: [],
+      },
+    ],
+    contactTitle: "Vragen over privacy",
+    contactBody: "Mail ons en wij antwoorden binnen een maand, zoals de AVG vereist:",
   },
 };
 

@@ -1,5 +1,5 @@
-import Link from "next/link";
-import PrimaryButton from "@/components/ui/buttons/PrimaryButton";
+import { FiCheckCircle } from "react-icons/fi";
+import MagneticCtaButton from "@/components/ui/buttons/MagneticCtaButton";
 import { primaryCtaHref } from "@/lib/site";
 import { localizePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
@@ -33,13 +33,18 @@ const Banner = async () => {
             {t.body}
           </p>
 
-          <span className="appear-animation">
-            <Link href={localizePath(locale, primaryCtaHref)} className="inline-block">
-              <PrimaryButton>
-                <span className="uppercase">{dict.cta.discuss}</span>
-              </PrimaryButton>
-            </Link>
-          </span>
+          <div className="appear-animation">
+            <MagneticCtaButton href={localizePath(locale, primaryCtaHref)}>{dict.cta.discuss}</MagneticCtaButton>
+          </div>
+
+          <ul className="appear-animation1-2 flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 pt-10">
+            {t.trust.map((item) => (
+              <li key={item} className="flex items-center gap-2 text-sm md:text-base">
+                <FiCheckCircle aria-hidden className="shrink-0 text-brandLight" size={20} />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

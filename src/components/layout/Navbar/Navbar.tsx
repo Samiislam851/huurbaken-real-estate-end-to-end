@@ -24,6 +24,17 @@ interface NavbarProps {
 
 const Navbar = ({ locale, dict, hours }: NavbarProps) => {
   const [open, setOpen] = useState(false);
+  // The menu slides open/closed from the toggle button, but closes instantly
+  // when a link is tapped, so the smooth scroll to the section lands exactly.
+  const [animateMenu, setAnimateMenu] = useState(true);
+  const toggleMenu = () => {
+    setAnimateMenu(true);
+    setOpen(!open);
+  };
+  const closeMenuForLink = () => {
+    setAnimateMenu(false);
+    setOpen(false);
+  };
   const localHref = (path: string) => localizePath(locale, path);
 
   return (
@@ -68,7 +79,7 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
           <Link
             href={localHref("/#top")}
             className="flex items-center gap-2 md:gap-3 shrink-0"
-            onClick={() => setOpen(false)}
+            onClick={closeMenuForLink}
           >
             <img className="h-10 w-10 md:h-12 md:w-12" src="/assets/images/logo.svg" alt="" />
             <span className="text-brand font-extrabold uppercase text-2xl md:text-3xl leading-none tracking-wide">
@@ -76,11 +87,11 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8" aria-label={dict.mainNav}>
-            <ul className="flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label={dict.mainNav}>
+            <ul className="flex items-center gap-5 xl:gap-8">
               {navLinks.map((link) => (
                 <li key={link.key}>
-                  <Link href={localHref(link.href)} className="text-lg text-gray-800 hover:text-brand transition-colors">
+                  <Link href={localHref(link.href)} className="whitespace-nowrap text-base xl:text-lg text-gray-800 hover:text-brand transition-colors">
                     {dict.links[link.key]}
                   </Link>
                 </li>
@@ -88,7 +99,7 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
             </ul>
             <Link
               href={localHref(loginHref)}
-              className="text-lg bg-brandLight hover:bg-brand text-white px-7 py-2.5 rounded-md transition-colors"
+              className="whitespace-nowrap text-base xl:text-lg bg-brandLight hover:bg-brand text-white px-5 xl:px-7 py-2.5 rounded-md transition-colors"
             >
               {dict.login}
             </Link>
@@ -99,7 +110,7 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
             aria-label={open ? dict.closeMenu : dict.openMenu}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            onClick={() => setOpen(!open)}
+            onClick={toggleMenu}
             className="lg:hidden p-2 -me-2 text-brand"
           >
             {open ? <FiX size={28} /> : <FiMenu size={28} />}
@@ -110,7 +121,7 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
         <nav
           id="mobile-menu"
           aria-label={dict.mobileNav}
-          className={`lg:hidden overflow-hidden transition-[max-height] duration-300 ease-in-out ${
+          className={`lg:hidden overflow-hidden ${animateMenu ? "transition-[max-height] duration-300 ease-in-out" : ""} ${
             open ? "max-h-[500px]" : "max-h-0"
           }`}
         >
@@ -119,7 +130,7 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
               <li key={link.key}>
                 <Link
                   href={localHref(link.href)}
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenuForLink}
                   className="block py-3 text-lg text-gray-800 hover:text-brand border-b border-gray-100"
                 >
                   {dict.links[link.key]}
@@ -129,7 +140,7 @@ const Navbar = ({ locale, dict, hours }: NavbarProps) => {
             <li className="pt-4">
               <Link
                 href={localHref(loginHref)}
-                onClick={() => setOpen(false)}
+                onClick={closeMenuForLink}
                 className="block text-center text-lg bg-brandLight hover:bg-brand text-white px-7 py-2.5 rounded-md transition-colors"
               >
                 {dict.login}

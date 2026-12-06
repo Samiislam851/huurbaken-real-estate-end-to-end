@@ -8,7 +8,7 @@ const AboutOurCompany = async () => {
       <div className="flex flex-col md:flex-row gap-5 justify-center items-center py-20 px-5 md:px-16 w-full  max-w-[1600px] mx-auto">
         <div className="basis-1/2 w-full">
           <img
-            src="/assets/images/woodiness-house.jpeg"
+            src="/assets/images/canal-houses.jpg"
             className="w-full h-[315px] object-cover"
             alt={t.imageAlt}
           />

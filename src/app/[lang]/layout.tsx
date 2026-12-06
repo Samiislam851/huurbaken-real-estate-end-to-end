@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll/SmoothScroll";
 import { locales } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/server";
+import { alternatesFor, siteUrl } from "@/lib/seo";
 
 const saira = Saira_Semi_Condensed({
   subsets: ["latin"],
@@ -24,10 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
-    },
+    metadataBase: new URL(siteUrl),
+    alternates: alternatesFor(locale, "/"),
     icons: {
       icon: { url: "/assets/images/logo.svg", type: "image/svg+xml" },
     },

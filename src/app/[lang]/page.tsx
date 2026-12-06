@@ -2,6 +2,8 @@ import Banner from "@/components/home/Banner/Banner";
 import OurServices from "@/components/home/OurServices/OurServices";
 import AboutOurCompany from "@/components/home/AboutOurCompany/AboutOurCompany";
 import HowWeWork from "@/components/home/HowWeWork/HowWeWork";
+import Comparison from "@/components/home/Comparison/Comparison";
+import LegalPoints from "@/components/home/LegalPoints/LegalPoints";
 import ContactInfo from "@/components/home/ContactInfo/ContactInfo";
 
 export default function Home() {
@@ -10,7 +12,9 @@ export default function Home() {
       <Banner />
       <OurServices />
       <HowWeWork />
+      <Comparison />
       <AboutOurCompany />
+      <LegalPoints />
       <ContactInfo />
     </div>
   );

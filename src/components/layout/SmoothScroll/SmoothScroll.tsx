@@ -36,14 +36,23 @@ function AnchorLinks() {
       if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
 
       const id = decodeURIComponent(url.hash.slice(1));
-      const target = id === "top" ? 0 : document.getElementById(id);
-      if (target === null) return;
+      const el = id === "top" ? null : document.getElementById(id);
+      if (id !== "top" && !el) return;
 
       // Next's <Link> skips its own navigation for prevented clicks; other
       // onClick handlers (e.g. closing the mobile menu) still run.
       event.preventDefault();
-      lenis.scrollTo(target, { immediate: lenis.prefersReducedMotion });
       if (location.hash !== url.hash) history.pushState(history.state, "", url.hash);
+
+      // Measure one frame later, after React has applied the click's state
+      // changes (the mobile menu collapsing shifts everything below it).
+      // Use the live scrollY rather than Lenis's cached position.
+      requestAnimationFrame(() => {
+        const top = el
+          ? el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)
+          : 0;
+        lenis.scrollTo(top, { immediate: lenis.prefersReducedMotion });
+      });
     };
 
     document.addEventListener("click", onClick, true);

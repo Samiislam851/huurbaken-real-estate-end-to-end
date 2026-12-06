@@ -64,7 +64,12 @@ const Footer = async () => {
       <div className="w-full relative border-t mt-10 border-t-gray-700">
         <ScrollToTopButton label={t.backToTop} />
       </div>
-      <p className="text-center py-10 text-white">© 2026 Huurbaken. {t.rights}</p>
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 py-10 text-white">
+        <p>© 2026 Huurbaken. {t.rights}</p>
+        <Link href={localizePath(locale, "/privacy")} className="underline-offset-4 hover:underline hover:text-brandLight">
+          {t.privacy}
+        </Link>
+      </div>
     </footer>
   );
 };

@@ -24,12 +24,13 @@ export const loginHref = "/login";
 // /sell-your-property inquiry form exists.
 export const primaryCtaHref = "/#contact";
 
-// Homepage anchors for now; switch to real routes as the pages are added.
+// Homepage anchors plus real pages; switch anchors to routes as pages are added.
 // Labels live in the dictionaries under `nav.links.<key>`.
 export const navLinks = [
   { key: "home", href: "/#top" },
   { key: "howItWorks", href: "/#how-it-works" },
   { key: "whatWeBuy", href: "/#what-we-buy" },
   { key: "about", href: "/#about" },
+  { key: "faq", href: "/faq" },
   { key: "contact", href: "/#contact" },
 ] as const;

@@ -1,0 +1,111 @@
+/* Pill CTA: drifts toward the pointer, fills from the cursor on hover, swaps its arrow. */
+.cta {
+  --pull-x: 0px;
+  --pull-y: 0px;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-size: 40rem; /* replaced on hover with twice the button's diagonal */
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3rem;
+  padding: 0 0.4rem 0 1.5rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: #4eadf2; /* brandLight */
+  color: #fff;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 30px -14px rgba(16, 44, 87, 0.7), 0 2px 6px -2px rgba(16, 44, 87, 0.35);
+  transform: translate3d(var(--pull-x), var(--pull-y), 0);
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+/* The fill: a circle centred where the pointer entered, scaled up on hover.
+   Its radius equals the button's diagonal, so it covers the button from any entry point. */
+.cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--spot-x);
+  top: var(--spot-y);
+  width: var(--spot-size);
+  height: var(--spot-size);
+  margin: calc(var(--spot-size) / -2) 0 0 calc(var(--spot-size) / -2);
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arrowChip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: #fff;
+  color: #2355a0; /* brand */
+  transition:
+    background 350ms ease,
+    color 350ms ease;
+}
+
+.arrow {
+  grid-area: 1 / 1;
+  transition: transform 480ms cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+/* The second arrow waits off-chip, bottom-left. */
+.arrowIn {
+  transform: translate(-160%, 160%);
+}
+
+.cta:hover,
+.cta:focus-visible {
+  color: #102c57; /* brandDark */
+  box-shadow: 0 16px 36px -14px rgba(16, 44, 87, 0.8), 0 2px 6px -2px rgba(16, 44, 87, 0.35);
+}
+
+.cta:hover::before,
+.cta:focus-visible::before {
+  transform: scale(1);
+}
+
+.cta:hover .arrowChip,
+.cta:focus-visible .arrowChip {
+  background: #2355a0;
+  color: #fff;
+}
+
+.cta:hover .arrowOut,
+.cta:focus-visible .arrowOut {
+  transform: translate(160%, -160%);
+}
+
+.cta:hover .arrowIn,
+.cta:focus-visible .arrowIn {
+  transform: none;
+}
+
+.cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta::before,
+  .arrow,
+  .arrowChip {
+    transition: none;
+  }
+}

@@ -89,7 +89,7 @@ const EligibilityCheck = ({ t, submitHref }: { t: Dictionary["eligibilityPage"];
 
       {current === "type" && (
         <div className="grid grid-cols-2 gap-3">
-          {(preset ?? propertyTypes).map((type) => {
+          {(preset && !single ? preset : propertyTypes).map((type) => {
             const Icon = typeIcons[type];
             return <button key={type} type="button" onClick={() => next({ type })} className={choice(a.type === type)}><Icon size={28} className="text-brand" aria-hidden />{t.types[type]}</button>;
           })}
